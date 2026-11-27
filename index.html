@@ -19,6 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -42,13 +43,11 @@
     </header>
 
       <div class="hero-body">
-      <h1 data-i18n="hero_h1">Design for real shelves, not just screens.</h1>
-      <p class="lead" data-i18n="hero_lead">Senior graphic &amp; 3D designer: branding, print, POS, trade fair design and motion for international brands. Based in Meissen, Germany.</p>
-        <div class="hero-cta">
-          <a class="btn btn--primary" href="#work" data-i18n="cta_work">See work</a>
-          <a class="btn btn--ghost" href="mailto:d.mikhnievych@gmail.com" data-i18n="cta_mail">Email me</a>
+        <div class="hero-text">
+          <h1 data-i18n="hero_h1">Design for real shelves, not just screens.</h1>
+          <p class="lead" data-i18n="hero_lead">Senior graphic &amp; 3D designer: branding, print, POS, trade fair design and motion for international brands.</p>
         </div>
-        <p class="hero-clients" data-i18n="hero_clients">Campaigns for L’Oréal, VICHY, La Roche-Posay, NIVEA and Royal Canin</p>
+        <div class="hero-3d" id="hero3d" data-model="" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -166,5 +165,6 @@
   <script src="js/reveal.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/contact-form.js"></script>
+  <script type="module" src="js/hero3d.js"></script>
 </body>
 </html>
