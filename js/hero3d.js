@@ -3,6 +3,7 @@
    Slow turn, tilts toward the pointer, drag to rotate, pauses off-screen. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const host = document.getElementById("hero3d");
@@ -21,6 +22,8 @@ if (host && renderer) {
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cfc6, 1.6));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
 
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const pivot = new THREE.Group(); scene.add(pivot);
 
   function standIn() {
@@ -39,20 +42,23 @@ if (host && renderer) {
     new GLTFLoader().load(src, gltf => {
       const m = gltf.scene, box = new THREE.Box3().setFromObject(m);
       const size = box.getSize(new THREE.Vector3()).length(), c = box.getCenter(new THREE.Vector3());
-      m.position.sub(c); m.scale.setScalar(3 / size); pivot.add(m);
+      const s = 2.6 / size; m.scale.setScalar(s); m.position.copy(c).multiplyScalar(-s); pivot.add(m);
     }, undefined, () => pivot.add(standIn()));
   } else pivot.add(standIn());
 
-  let tx = 0, ty = 0, drag = null, spin = 0;
+  /* Drift: slow, non-repeating tumble from mixed sines. Drag: rotate freely;
+     after release the ship eases back into its drift. */
+  let drag = null, userX = 0, userY = 0;
+  host.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; host.setPointerCapture(e.pointerId); });
   host.addEventListener("pointermove", e => {
-    const r = host.getBoundingClientRect();
-    tx = ((e.clientY - r.top) / r.height - 0.5) * 0.5;
-    ty = ((e.clientX - r.left) / r.width - 0.5) * 0.8;
-    if (drag !== null) { spin += (e.clientX - drag) * 0.01; drag = e.clientX; }
+    if (!drag) return;
+    userY += (e.clientX - drag.x) * 0.01;
+    userX += (e.clientY - drag.y) * 0.01;
+    drag = { x: e.clientX, y: e.clientY };
   });
-  host.addEventListener("pointerdown", e => { drag = e.clientX; host.setPointerCapture(e.pointerId); });
-  host.addEventListener("pointerup", () => { drag = null; });
-  host.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
+  const release = () => { drag = null; };
+  host.addEventListener("pointerup", release);
+  host.addEventListener("pointercancel", release);
 
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
@@ -64,12 +70,19 @@ if (host && renderer) {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(host);
 
   const clock = new THREE.Clock();
+  let t = 0;
   renderer.setAnimationLoop(() => {
     if (!visible) return;
-    const dt = clock.getDelta();
-    if (!reduce && drag === null) spin += dt * 0.35;
-    pivot.rotation.y += (spin + ty - pivot.rotation.y) * 0.08;
-    pivot.rotation.x += (tx - pivot.rotation.x) * 0.08;
+    const dt = Math.min(clock.getDelta(), 0.05);
+    if (!reduce) t += dt;
+    const driftX = Math.sin(t * 0.31) * 0.35 + Math.sin(t * 0.13) * 0.2;
+    const driftY = t * 0.18 + Math.sin(t * 0.23) * 0.6;
+    const driftZ = Math.sin(t * 0.19 + 1.3) * 0.25;
+    if (!drag) { userX *= 0.985; userY *= 0.985; }
+    pivot.rotation.x += (driftX + userX - pivot.rotation.x) * 0.06;
+    pivot.rotation.y += (driftY + userY - pivot.rotation.y) * 0.06;
+    pivot.rotation.z += (driftZ - pivot.rotation.z) * 0.06;
+    pivot.position.y = reduce ? 0 : Math.sin(t * 0.7) * 0.12;
     renderer.render(scene, camera);
   });
 }
