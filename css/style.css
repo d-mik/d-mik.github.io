@@ -1204,3 +1204,44 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 @media (max-height: 560px) { .hero-3d { display: none; } }
 @media (max-width: 899px) { .hero-3d { height: 34vh; min-height: 220px; } }
+
+/* ==========================================================================
+   Hero balance on large screens: smaller headline, larger 3D stage
+   ========================================================================== */
+.hero h1 { font-size: clamp(40px, 4.4vw, 92px); max-width: 15ch; }
+
+@media (min-width: 900px) {
+  .hero-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-3d { height: min(72vh, 820px); }
+}
+
+/* ==========================================================================
+   Pinned top bar: menu and language stay visible on a solid page-colour band
+   ========================================================================== */
+:root { --bar-h: 72px; }
+
+html { scroll-padding-top: var(--bar-h); }
+
+.hero .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  height: var(--bar-h);
+  align-items: center;
+  padding: 0 max(var(--gutter), calc((100vw - var(--content)) / 2));
+  background: hsl(30 25% 94% / 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.hero .site-header .site-nav,
+.hero .site-header .lang-switch { padding-top: 0; }
+
+.hero { padding-top: var(--bar-h); }
+
+@media (max-width: 767px), (max-height: 560px) {
+  .hero .site-header { padding: 0 48px 0 var(--gutter); }
+}

@@ -18,7 +18,7 @@ if (host && renderer) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
-  camera.position.set(0, 0.4, 7);
+  camera.position.set(0, 0.3, 6.4);
   scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cfc6, 1.6));
   const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
 
@@ -42,7 +42,7 @@ if (host && renderer) {
     new GLTFLoader().load(src, gltf => {
       const m = gltf.scene, box = new THREE.Box3().setFromObject(m);
       const size = box.getSize(new THREE.Vector3()).length(), c = box.getCenter(new THREE.Vector3());
-      const s = 2.6 / size; m.scale.setScalar(s); m.position.copy(c).multiplyScalar(-s); pivot.add(m);
+      const s = 3.6 / size; m.scale.setScalar(s); m.position.copy(c).multiplyScalar(-s); pivot.add(m);
     }, undefined, () => pivot.add(standIn()));
   } else pivot.add(standIn());
 
