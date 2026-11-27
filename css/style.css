@@ -1245,3 +1245,26 @@ html { scroll-padding-top: var(--bar-h); }
 @media (max-width: 767px), (max-height: 560px) {
   .hero .site-header { padding: 0 48px 0 var(--gutter); }
 }
+
+/* The bar lives directly under <body>, so no ancestor can stop it being fixed */
+body > .site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 15;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 max(var(--gutter), calc((100vw - var(--content)) / 2));
+  background: hsl(30 25% 94% / 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+body > .site-header .site-nav,
+body > .site-header .lang-switch { padding-top: 0; }
+@media (max-width: 767px), (max-height: 560px) {
+  body > .site-header { padding: 0 48px 0 var(--gutter); }
+}
