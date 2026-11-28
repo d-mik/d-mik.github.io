@@ -3,6 +3,7 @@
    Slow turn, tilts toward the pointer, drag to rotate, pauses off-screen. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -39,12 +40,16 @@ if (host && renderer) {
 
   const src = host.dataset.model;
   if (src) {
-    new GLTFLoader().load(src, gltf => {
+    const loader = new GLTFLoader();
+    const draco = new DRACOLoader();
+    draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/");
+    loader.setDRACOLoader(draco);
+    loader.load(src, gltf => {
       const m = gltf.scene, box = new THREE.Box3().setFromObject(m);
-      const size = box.getSize(new THREE.Vector3()).length(), c = box.getCenter(new THREE.Vector3());
-      const s = 3.6 / size; m.scale.setScalar(s); m.position.copy(c).multiplyScalar(-s); pivot.add(m);
+      const d = box.getSize(new THREE.Vector3()), size = Math.max(d.x, d.y, d.z), c = box.getCenter(new THREE.Vector3());
+      const s = 2 / size; m.scale.setScalar(s); m.position.copy(c).multiplyScalar(-s); pivot.add(m); fit();
     }, undefined, () => pivot.add(standIn()));
-  } else pivot.add(standIn());
+  } else { const g = standIn(); g.scale.setScalar(0.62); pivot.add(g); }
 
   /* Drift: slow, non-repeating tumble from mixed sines. Drag: rotate freely;
      after release the ship eases back into its drift. */
@@ -60,9 +65,19 @@ if (host && renderer) {
   host.addEventListener("pointerup", release);
   host.addEventListener("pointercancel", release);
 
+  /* The model is normalised to a bounding sphere of radius 1. The camera sits
+     just far enough for that sphere plus a 20% margin to fit the stage. */
+  const MARGIN = 1.2;
+  function fit() {
+    const half = THREE.MathUtils.degToRad(camera.fov / 2);
+    const v = MARGIN / Math.sin(half);
+    const h = MARGIN / Math.sin(Math.atan(Math.tan(half) * camera.aspect));
+    camera.position.set(0, 0, Math.max(h, v * 0.55));
+    camera.lookAt(0, 0, 0);
+  }
   function resize() {
     const w = host.clientWidth, h = host.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fit();
   }
   new ResizeObserver(resize).observe(host); resize();
 
@@ -82,7 +97,7 @@ if (host && renderer) {
     pivot.rotation.x += (driftX + userX - pivot.rotation.x) * 0.06;
     pivot.rotation.y += (driftY + userY - pivot.rotation.y) * 0.06;
     pivot.rotation.z += (driftZ - pivot.rotation.z) * 0.06;
-    pivot.position.y = reduce ? 0 : Math.sin(t * 0.7) * 0.12;
+    pivot.position.y = reduce ? 0 : Math.sin(t * 0.7) * 0.05;
     renderer.render(scene, camera);
   });
 }
