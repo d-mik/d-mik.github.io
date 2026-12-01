@@ -93,6 +93,10 @@
         el.textContent = t[key];
       }
     });
+    /* Widow guard: the last two words of a paragraph never split across lines */
+    document.querySelectorAll("p[data-i18n]").forEach(function (p) {
+      p.textContent = p.textContent.replace(/\s+(\S+)\s*$/, "\u00a0$1");
+    });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
       var key = el.getAttribute("data-i18n-placeholder");
       if (t[key] !== undefined) el.setAttribute("placeholder", t[key]);
