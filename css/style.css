@@ -1427,3 +1427,9 @@ body > .site-header .lang-switch { padding-top: 0; }
   .hero .tool-list li { width: 40px; }
   .hero .tool-list li span { display: none; }
 }
+
+/* Tools row without captions: icons only, names live in alt/title */
+.hero .tool-list li { width: auto; }
+.hero .tool-list img { width: 52px; height: 52px; }
+@media (min-width: 900px) { .hero .tool-list { max-width: 760px; } }
+@media (max-width: 480px) { .hero .tool-list li { width: auto; } .hero .tool-list img { width: 40px; height: 40px; } }
