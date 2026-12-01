@@ -5,7 +5,7 @@
   var dict = {
     en: {
       hero_h1: "From concept|to production.",
-      hero_lead: "Senior designer for international retail brands, from the first idea to the production file.",
+      hero_lead: "Designs for international and/or retail brands, from the first idea to the production files.",
       about_who_h: "Who I work with",
       about_who: "International retail and consumer brands, among them L’Oréal, VICHY, La Roche-Posay, NIVEA and Royal Canin, as well as agencies, fabricators and in-house marketing teams.",
       about_how_h: "How I work",
@@ -30,7 +30,7 @@
     },
     de: {
       hero_h1: "Vom Konzept|bis zur Produktion.",
-      hero_lead: "Senior Designer für internationale Retail-Marken, von der ersten Idee bis zur Produktionsdatei.",
+      hero_lead: "Design für internationale und/oder Retail-Marken, von der ersten Idee bis zu den Produktionsdateien.",
       about_who_h: "Mit wem ich arbeite",
       about_who: "Internationale Retail- und Konsumgütermarken, darunter L’Oréal, VICHY, La Roche-Posay, NIVEA und Royal Canin, sowie Agenturen, Werbetechniker und interne Marketingteams.",
       about_how_h: "Wie ich arbeite",
