@@ -1401,3 +1401,29 @@ body > .site-header .lang-switch { padding-top: 0; }
 .tool-list li { border: 0; padding: 0; background: none; border-radius: 0; }
 .tool-list { flex-wrap: nowrap; gap: 24px; }
 @media (max-width: 480px) { .tool-list { flex-wrap: wrap; } }
+
+/* Tools row: one centred line of app icons under the hero, wraps in even centred rows */
+.hero { display: flex; flex-direction: column; }
+.hero .tools { margin: 0; padding: 0 0 32px; }
+.hero .tool-list {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px clamp(10px, 1.4vw, 22px);
+}
+.hero .tool-list li { flex-direction: column; gap: 6px; width: 64px; text-align: center; font-size: 11px; line-height: 1.2; color: var(--muted-foreground); }
+.hero .tool-list img { width: 48px; height: 48px; display: block; }
+@media (max-width: 480px) {
+  .hero .tool-list li { width: 56px; }
+  .hero .tool-list img { width: 40px; height: 40px; }
+  .hero .tools { padding-bottom: 24px; }
+}
+@media (max-height: 560px) { .hero .tools { display: none; } }
+
+/* Even rows: 20 icons as 2 x 10 on desktop; phones drop the labels and keep tight centred rows */
+@media (min-width: 900px) { .hero .tool-list { max-width: 880px; margin-inline: auto; } }
+@media (max-width: 480px) {
+  .hero .tool-list { gap: 12px; }
+  .hero .tool-list li { width: 40px; }
+  .hero .tool-list li span { display: none; }
+}
