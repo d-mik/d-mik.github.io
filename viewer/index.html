@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D viewer · Danylo Mikhnievych</title>
+  <meta name="robots" content="noindex">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    html, body { margin: 0; height: 100%; background: hsl(30 25% 94%); }
+    model-viewer {
+      width: 100vw;
+      height: 100vh;
+      background: hsl(30 25% 94%);
+      --poster-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <model-viewer
+    src="../assets/scoutcraft.glb"
+    alt="3D model: scoutcraft"
+    camera-controls
+    auto-rotate
+    shadow-intensity="0.6"
+    exposure="1"
+    interaction-prompt="none"
+    touch-action="pan-y"></model-viewer>
+</body>
+</html>
