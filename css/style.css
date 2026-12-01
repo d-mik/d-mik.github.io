@@ -1278,3 +1278,126 @@ body > .site-header .lang-switch { padding-top: 0; }
   .hero.screen { min-height: 0; }
   .hero-body { flex: none; padding-block: 24px 8px; gap: 8px; }
 }
+
+/* ==========================================================================
+   Content pass v2: hero disciplines and tools, About as text + directions,
+   footer with legal links. Replaces the retired facts, hero-cta and
+   hero-clients rules above (kept only where other rules still depend on them).
+   ========================================================================== */
+.hero h1 { max-width: 12ch; }
+
+.disciplines,
+.tool-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.disciplines { gap: 8px; margin-top: 28px; max-width: 52ch; }
+.disciplines li {
+  padding: 4px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.tools { margin-top: 32px; }
+.tools-label {
+  margin: 0 0 12px;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.tool-list { gap: 20px; }
+.tool-list li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--foreground); }
+.tool-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--foreground);
+  color: var(--background);
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1;
+}
+
+@media (max-width: 480px) {
+  .tool-list { gap: 12px 16px; }
+  .tool-ico { width: 38px; height: 38px; font-size: 17px; }
+  .disciplines { margin-top: 20px; }
+  .tools { margin-top: 24px; }
+}
+@media (max-height: 560px) { .disciplines, .tools { display: none; } }
+
+/* About: portrait left (sized to the screen), text on top and directions below */
+.about-block + .about-block { margin-top: 0; }
+.about-label {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.about .about-text { max-width: 56ch; font-size: clamp(17px, 1.3vw, 24px); line-height: 1.5; }
+.about .about-side { justify-content: center; gap: 28px; }
+
+@media (min-width: 768px) {
+  .about.screen { height: auto; min-height: 100dvh; padding-block: 48px; }
+  .about .about-intro { align-items: center; }
+  .about .portrait { height: auto; }
+  .about .portrait img { height: min(66dvh, 620px); width: auto; max-width: 100%; }
+}
+
+/* Directions: bright blobs cycling through the palette */
+.about .service-list {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.about .service-list li {
+  min-height: 52px;
+  justify-content: center;
+  text-align: center;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  background: var(--muted);
+  color: var(--foreground);
+}
+.about .service-list li:nth-child(4n+1) { background: var(--primary); color: #fff; }
+.about .service-list li:nth-child(4n+2) { background: var(--foreground); color: var(--background); }
+.about .service-list li:nth-child(4n+3) { background: hsl(12 90% 88%); }
+
+@media (max-width: 767px) {
+  .about .about-side { min-height: 0; padding-block: 32px 48px; justify-content: flex-start; }
+  .about .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 32px;
+}
+.site-footer p { margin: 0; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.footer-nav a { color: var(--foreground); text-decoration: none; }
+.footer-nav a:hover { color: var(--primary); }
+.footer-credit { flex-basis: 100%; font-size: 12px; }
+
+/* Tools: bare tile + name, no pill chrome */
+.tool-list li { border: 0; padding: 0; background: none; border-radius: 0; }
+.tool-list { flex-wrap: nowrap; gap: 24px; }
+@media (max-width: 480px) { .tool-list { flex-wrap: wrap; } }

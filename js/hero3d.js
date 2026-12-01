@@ -46,8 +46,9 @@ if (host && renderer) {
     loader.setDRACOLoader(draco);
     loader.load(src, gltf => {
       const m = gltf.scene, box = new THREE.Box3().setFromObject(m);
-      const d = box.getSize(new THREE.Vector3()), size = Math.max(d.x, d.y, d.z), c = box.getCenter(new THREE.Vector3());
-      const s = 2 / size; m.scale.setScalar(s); m.position.copy(c).multiplyScalar(-s); pivot.add(m); fit();
+      const sph = box.getBoundingSphere(new THREE.Sphere()), c = sph.center;
+      /* Bounding sphere radius becomes 1: the ship fits at every rotation, wings never leave the frame */
+      const s = 1 / sph.radius; m.scale.setScalar(s); m.position.copy(c).multiplyScalar(-s); pivot.add(m); fit();
     }, undefined, () => pivot.add(standIn()));
   } else { const g = standIn(); g.scale.setScalar(0.62); pivot.add(g); }
 
@@ -67,12 +68,12 @@ if (host && renderer) {
 
   /* The model is normalised to a bounding sphere of radius 1. The camera sits
      just far enough for that sphere plus a 20% margin to fit the stage. */
-  const MARGIN = 1.2;
+  const MARGIN = 1.0;
   function fit() {
     const half = THREE.MathUtils.degToRad(camera.fov / 2);
     const v = MARGIN / Math.sin(half);
     const h = MARGIN / Math.sin(Math.atan(Math.tan(half) * camera.aspect));
-    camera.position.set(0, 0, Math.max(h, v * 0.55));
+    camera.position.set(0, 0, Math.max(h, v));
     camera.lookAt(0, 0, 0);
   }
   function resize() {
