@@ -10,6 +10,12 @@ Old repo dangerArrow/dangerArrow only redirects here. Work only in this repo.
 - Portfolio: 4 placeholder cards (grey covers). Real works and case studies pending from the owner.
 - Contact: e-mail, LinkedIn, "01662 Meissen, DE" (DE: Meißen) + one-field form via FormSubmit (needs one-time activation e-mail confirmed by the owner).
 
+## Marquee strip (first screen, bottom)
+- Fed only by `assets/marquee/` (see its README): drop images in, commit, it follows after the next publish.
+- GitHub Pages builds with Jekyll (the `.nojekyll` file was removed on purpose): `assets/marquee/list.txt` is a Liquid template that lists the folder, `js/marquee.js` reads it. `_config.yml` keeps tools/ and the docs out of the published site.
+- Empty folder = coloured placeholder tiles. Drag with finger or mouse; vertical scroll still works on touch.
+- Checks: `tools/audit.js` (layout rules, run with a local `python3 -m http.server 8123`).
+
 ## Files
 index.html, css/style.css, js/i18n.js (all EN/DE texts), js/hero3d.js, js/nav.js (menu scroll, reload to top, no #hash), js/reveal.js (scan + current menu item), js/contact-form.js, fonts/ (Dina Chaumont Display OTF), assets/.
 CSS/JS links carry `?v=YYYYMMDDHHMM`: bump it in index.html on every change (cache).

@@ -7,6 +7,7 @@
   if (!root) return;
   var track = root.querySelector(".marquee-track");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FOLDER = "assets/marquee/";   /* the only folder the strip reads */
   var SPEED = 12;            /* px per second, drifting left */
   var MIN_RATIO = 0.75, MAX_RATIO = 2;
 
@@ -87,7 +88,7 @@
     root.addEventListener("click", function (e) { if (moved > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
 
     function frame(t) {
-      var dt = Math.min((t - prev) / 1000, 0.05); prev = t;
+      var dt = Math.min((t - prev) / 1000, 0.25); prev = t; /* a long gap (hidden tab) never makes it jump */
       if (visible && !dragging && dt > 0) {
         if (Math.abs(v) > 8) { x += v * dt; v *= Math.pow(0.02, dt); }
         else { v = 0; if (!reduce) x -= SPEED * dt; }
@@ -98,11 +99,11 @@
     requestAnimationFrame(function (t) { prev = t; frame(t); });
   }
 
-  fetch("assets/marquee/list.txt", { cache: "no-cache" })
+  fetch(FOLDER + "list.txt", { cache: "no-cache" })
     .then(function (r) { return r.ok ? r.text() : ""; })
     .then(function (text) {
       var urls = text.split(/\r?\n/).map(function (l) { return l.trim(); })
-        .filter(function (l) { return /^assets\/work\/[^{}<>]+\.(webp|jpe?g|png|avif|gif)$/i.test(l); });
+        .filter(function (l) { return l.indexOf(FOLDER) === 0 && /\.(webp|jpe?g|png|avif|gif)$/i.test(l) && !/[{}<>]/.test(l); });
       if (!urls.length) return null;
       return Promise.all(urls.map(loadImage)).then(function (r) { return r.filter(Boolean); });
     })
