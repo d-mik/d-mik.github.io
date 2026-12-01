@@ -43,6 +43,9 @@ function inPage() {
     const fits = sr.height <= innerHeight + 2;
     if (fits && Math.abs(gapTop - gapBottom) > 3) add("centre", `${sec.className.split(" ")[0]}: space above ${gapTop}px (below header), below ${gapBottom}px, offset ${gapTop - gapBottom}px`);
   }
+  const column = innerWidth < 900 || innerHeight > innerWidth;
+  const fig = document.querySelector(".portrait img");
+  if (column && fig) { const q = fig.getBoundingClientRect(); const off = Math.round(q.left + q.width / 2 - innerWidth / 2); if (Math.abs(off) > 2) add("axis", `portrait is ${off}px off the page centre in the single column`); }
   const about = document.querySelector(".about");
   if (about && innerWidth >= 900 && innerWidth > innerHeight) {
     const edges = ["h2", ".portrait img"].map(s => Math.round(about.querySelector(s).getBoundingClientRect().left));

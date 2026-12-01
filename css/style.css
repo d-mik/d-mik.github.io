@@ -49,7 +49,7 @@
   --pad-x: var(--pad);
   --maxw: 1200px;
   --gap: clamp(32px, 5vw, 96px);
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 /* Base -------------------------------------------------------------------- */
@@ -395,6 +395,7 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
   .hero-3d { height: clamp(220px, 34dvh, 640px); }
 
   .about .wrap > h2 { text-align: center; }
+  .portrait { justify-self: center; }
   .portrait img { height: clamp(260px, 46dvh, 460px); }
   .about-side { align-items: stretch; }
   .tool-grid { margin-inline: auto; }
