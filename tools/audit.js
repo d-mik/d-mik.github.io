@@ -39,7 +39,8 @@ function inPage() {
     if (Math.abs(left - right) > 1) add("margins", `${sec.className.split(" ")[0]}: left ${left}px, right ${right}px`);
     const content = [...wrap.children].filter(e => e.getBoundingClientRect().height);
     const top = Math.min(...content.map(e => e.getBoundingClientRect().top)), bottom = Math.max(...content.map(e => e.getBoundingClientRect().bottom));
-    const gapTop = Math.round(top - (sr.top + hh)), gapBottom = Math.round(sr.bottom - bottom);
+    const strip = sec.querySelector(".marquee"); const areaBottom = strip ? strip.getBoundingClientRect().top : sr.bottom;
+    const gapTop = Math.round(top - (sr.top + hh)), gapBottom = Math.round(areaBottom - bottom);
     const fits = sr.height <= innerHeight + 2;
     if (fits && Math.abs(gapTop - gapBottom) > 3) add("centre", `${sec.className.split(" ")[0]}: space above ${gapTop}px (below header), below ${gapBottom}px, offset ${gapTop - gapBottom}px`);
   }
@@ -52,6 +53,13 @@ function inPage() {
     if (Math.max(...edges) - Math.min(...edges) > 2) add("axis", `about: heading left ${edges[0]}, figure left ${edges[1]}`);
   }
 
+  const strip = document.querySelector(".marquee");
+  if (strip) {
+    const sh = strip.getBoundingClientRect().height;
+    if (sh > innerHeight * 0.2 + 1) add("marquee", `strip ${Math.round(sh)}px is taller than a fifth of the screen (${Math.round(innerHeight * 0.2)}px)`);
+    const setW = strip.querySelector(".marquee-set").getBoundingClientRect().width;
+    if (setW < innerWidth) add("marquee", `one set (${Math.round(setW)}px) is narrower than the screen (${innerWidth}px): the loop would show a gap`);
+  }
   /* rag: last line of multi-line text holds one word */
   const lastLineWords = el => {
     const range = document.createRange(); range.selectNodeContents(el);

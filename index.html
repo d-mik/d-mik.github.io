@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <link rel="stylesheet" href="css/style.css?v=202612012340">
+  <link rel="stylesheet" href="css/style.css?v=202612020030">
 </head>
 <body>
   <a class="brand" href="#top">Danylo Mikhnievych</a>
@@ -41,25 +41,70 @@
   <main id="top">
 
     <section class="hero screen">
-      <div class="wrap hero-body">
-        <div class="hero-text">
-          <h1 data-i18n="hero_h1" data-i18n-lines style="--chars:14"><span>From concept</span> <span>to production.</span></h1>
-          <p class="lead" data-i18n="hero_lead">Designs for international and/or retail brands, from the first idea to the production files.</p>
-          <ul class="service-list" aria-label="Directions">
-            <li><span data-i18n="svc_1">Branding</span></li>
-            <li><span data-i18n="svc_2">Graphic design</span></li>
-            <li><span data-i18n="svc_3">3D visualization</span></li>
-            <li><span data-i18n="svc_4">Trade fair design</span></li>
-            <li><span data-i18n="svc_5">POS &amp; retail concepts</span></li>
-            <li><span data-i18n="svc_6">Print production</span></li>
-            <li><span data-i18n="svc_7">Packaging</span></li>
-            <li><span data-i18n="svc_8">Signage</span></li>
-            <li><span data-i18n="svc_9">Motion design</span></li>
-            <li><span data-i18n="svc_10">AI visuals</span></li>
-            <li><span data-i18n="svc_11">Workflow automation</span></li>
-          </ul>
+      <div class="hero-main">
+        <div class="wrap hero-body">
+          <div class="hero-text">
+            <h1 data-i18n="hero_h1" data-i18n-lines style="--chars:14"><span>From concept</span> <span>to production.</span></h1>
+            <p class="lead" data-i18n="hero_lead">Designs for international and/or retail brands, from the first idea to the production files.</p>
+            <ul class="service-list" aria-label="Directions">
+              <li><span data-i18n="svc_1">Branding</span></li>
+              <li><span data-i18n="svc_2">Graphic design</span></li>
+              <li><span data-i18n="svc_3">3D visualization</span></li>
+              <li><span data-i18n="svc_4">Trade fair design</span></li>
+              <li><span data-i18n="svc_5">POS &amp; retail concepts</span></li>
+              <li><span data-i18n="svc_6">Print production</span></li>
+              <li><span data-i18n="svc_7">Packaging</span></li>
+              <li><span data-i18n="svc_8">Signage</span></li>
+              <li><span data-i18n="svc_9">Motion design</span></li>
+              <li><span data-i18n="svc_10">AI visuals</span></li>
+              <li><span data-i18n="svc_11">Workflow automation</span></li>
+            </ul>
+          </div>
+          <div class="hero-3d" id="hero3d" data-model="assets/scoutcraft.glb" aria-hidden="true"></div>
         </div>
-        <div class="hero-3d" id="hero3d" data-model="assets/scoutcraft.glb" aria-hidden="true"></div>
+    
+      </div>
+      <!-- Placeholder strip: coloured tiles of different proportions. Replace each span with
+           <a class="tile" href="..."><img src="assets/work/xx.webp" alt="..."></a>; the strip crops by height. -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-set">
+          <span class="tile c1" style="--r: 1 / 1"></span>
+          <span class="tile c2" style="--r: 3 / 2"></span>
+          <span class="tile c3" style="--r: 4 / 5"></span>
+          <span class="tile c4" style="--r: 16 / 9"></span>
+          <span class="tile c5" style="--r: 3 / 4"></span>
+          <span class="tile c6" style="--r: 2 / 1"></span>
+          <span class="tile c7" style="--r: 3 / 2"></span>
+          <span class="tile c4" style="--r: 1 / 1"></span>
+          <span class="tile c1" style="--r: 16 / 9"></span>
+          <span class="tile c6" style="--r: 4 / 5"></span>
+          <span class="tile c3" style="--r: 2 / 1"></span>
+          <span class="tile c2" style="--r: 3 / 4"></span>
+          <span class="tile c5" style="--r: 3 / 2"></span>
+          <span class="tile c7" style="--r: 1 / 1"></span>
+          <span class="tile c3" style="--r: 16 / 9"></span>
+          <span class="tile c1" style="--r: 2 / 1"></span>
+          </div>
+          <div class="marquee-set">
+          <span class="tile c1" style="--r: 1 / 1"></span>
+          <span class="tile c2" style="--r: 3 / 2"></span>
+          <span class="tile c3" style="--r: 4 / 5"></span>
+          <span class="tile c4" style="--r: 16 / 9"></span>
+          <span class="tile c5" style="--r: 3 / 4"></span>
+          <span class="tile c6" style="--r: 2 / 1"></span>
+          <span class="tile c7" style="--r: 3 / 2"></span>
+          <span class="tile c4" style="--r: 1 / 1"></span>
+          <span class="tile c1" style="--r: 16 / 9"></span>
+          <span class="tile c6" style="--r: 4 / 5"></span>
+          <span class="tile c3" style="--r: 2 / 1"></span>
+          <span class="tile c2" style="--r: 3 / 4"></span>
+          <span class="tile c5" style="--r: 3 / 2"></span>
+          <span class="tile c7" style="--r: 1 / 1"></span>
+          <span class="tile c3" style="--r: 16 / 9"></span>
+          <span class="tile c1" style="--r: 2 / 1"></span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -186,9 +231,9 @@
     <p class="footer-credit">Icons: Solar by 480 Design, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
   </footer>
 
-  <script src="js/i18n.js?v=202612012340"></script>
-  <script src="js/reveal.js?v=202612012340"></script>
-  <script src="js/nav.js?v=202612012340"></script>
-  <script type="module" src="js/hero3d.js?v=202612012340"></script>
+  <script src="js/i18n.js?v=202612020030"></script>
+  <script src="js/reveal.js?v=202612020030"></script>
+  <script src="js/nav.js?v=202612020030"></script>
+  <script type="module" src="js/hero3d.js?v=202612020030"></script>
 </body>
 </html>
