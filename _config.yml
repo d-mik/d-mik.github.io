@@ -1,0 +1,7 @@
+# GitHub Pages builds this site with Jekyll. It is used only to list the files of assets/marquee/
+# (see assets/marquee/list.txt); the pages themselves are plain HTML and are copied as they are.
+exclude:
+  - tools
+  - HANDOFF.md
+  - README.md
+  - node_modules

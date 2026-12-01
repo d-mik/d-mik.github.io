@@ -1,0 +1,4 @@
+---
+---
+{% assign shots = site.static_files | where_exp: "f", "f.path contains '/assets/marquee/'" | sort: "path" %}{% for f in shots %}{% assign ext = f.extname | downcase %}{% if ext == '.webp' or ext == '.jpg' or ext == '.jpeg' or ext == '.png' or ext == '.avif' or ext == '.gif' %}{{ f.path | remove_first: '/' }}
+{% endif %}{% endfor %}
