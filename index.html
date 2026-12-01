@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <link rel="stylesheet" href="css/style.css?v=202612011800">
+  <link rel="stylesheet" href="css/style.css?v=202612011945">
 </head>
 <body>
   <a class="brand" href="#top">Danylo Mikhnievych</a>
@@ -40,21 +40,47 @@
   <main id="top">
 
     <section class="hero screen">
-
-      <div class="hero-body">
+      <div class="wrap hero-body">
         <div class="hero-text">
           <h1 data-i18n="hero_h1">From concept to production.</h1>
           <p class="lead" data-i18n="hero_lead">Senior designer for international retail brands, from the first idea to the production file.</p>
-          <ul class="disciplines" aria-label="Disciplines">
-            <li data-i18n="disc_1">Graphic</li><li data-i18n="disc_2">3D</li><li data-i18n="disc_3">Branding</li><li data-i18n="disc_4">Print</li>
-            <li data-i18n="disc_5">POS</li><li data-i18n="disc_6">Trade fair</li><li data-i18n="disc_7">Video</li><li data-i18n="disc_8">Motion</li>
+          <ul class="service-list" aria-label="Directions">
+            <li><span data-i18n="svc_1">Branding</span></li>
+            <li><span data-i18n="svc_2">Graphic design</span></li>
+            <li><span data-i18n="svc_3">3D visualization</span></li>
+            <li><span data-i18n="svc_4">Trade fair design</span></li>
+            <li><span data-i18n="svc_5">POS &amp; retail concepts</span></li>
+            <li><span data-i18n="svc_6">Print production</span></li>
+            <li><span data-i18n="svc_7">Packaging</span></li>
+            <li><span data-i18n="svc_8">Signage</span></li>
+            <li><span data-i18n="svc_9">Motion design</span></li>
+            <li><span data-i18n="svc_10">AI visuals</span></li>
+            <li><span data-i18n="svc_11">Workflow automation</span></li>
           </ul>
-
         </div>
         <div class="hero-3d" id="hero3d" data-model="assets/scoutcraft.glb" aria-hidden="true"></div>
       </div>
-      <div class="tools" aria-label="Tools">
-        <ul class="tool-list">
+    </section>
+
+    <section id="about" class="about screen" aria-labelledby="about-title">
+      <div class="wrap">
+      <h2 id="about-title" data-i18n="about_title">About</h2>
+      <div class="about-intro">
+        <figure class="portrait">
+          <img src="assets/portrait.webp" loading="lazy" alt="Portrait of Danylo Mikhnievych in a spacesuit" data-i18n-alt="portrait_alt">
+          <span class="scan" aria-hidden="true"><span class="scan-line"></span></span>
+          <figcaption class="portrait-caption" data-i18n="portrait_caption">Danylo Mikhnievych 🠁</figcaption>
+        </figure>
+        <div class="about-side">
+          <div class="about-block">
+            <h3 data-i18n="about_who_h">Who I work with</h3>
+            <p class="about-text" data-i18n="about_who">International retail and consumer brands, among them L’Oréal, VICHY, La Roche-Posay, NIVEA and Royal Canin, as well as agencies, fabricators and in-house marketing teams.</p>
+          </div>
+          <div class="about-block">
+            <h3 data-i18n="about_how_h">How I work</h3>
+            <p class="about-text" data-i18n="about_how">I start from the brief and the shelf, build the concept in 2D and 3D, and finish with files a fabricator can produce without questions: materials, print specifications, handover. Blender and AI-assisted production shorten the route, not the standard.</p>
+          </div>
+          <ul class="tool-grid" aria-label="Tools">
           <li><img src="assets/tools/ai.webp" width="48" height="48" alt="Illustrator" title="Illustrator" loading="lazy"></li>
           <li><img src="assets/tools/ps.webp" width="48" height="48" alt="Photoshop" title="Photoshop" loading="lazy"></li>
           <li><img src="assets/tools/id.webp" width="48" height="48" alt="InDesign" title="InDesign" loading="lazy"></li>
@@ -76,46 +102,13 @@
           <li><img src="assets/tools/xcode.webp" width="48" height="48" alt="Xcode" title="Xcode" loading="lazy"></li>
           <li><img src="assets/tools/cc.webp" width="48" height="48" alt="Creative Cloud" title="Creative Cloud" loading="lazy"></li>
         </ul>
-      </div>
-    </section>
-
-    <section id="about" class="about screen" aria-labelledby="about-title">
-      <div class="section-head">
-        <h2 id="about-title" data-i18n="about_title">About</h2>
-      </div>
-      <div class="about-intro">
-        <figure class="portrait">
-          <img src="assets/portrait.webp" loading="lazy" alt="Portrait of Danylo Mikhnievych in a spacesuit" data-i18n-alt="portrait_alt">
-          <span class="scan" aria-hidden="true"><span class="scan-line"></span></span>
-          <figcaption class="portrait-caption" data-i18n="portrait_caption">Danylo Mikhnievych 🠁</figcaption>
-        </figure>
-        <div class="about-side">
-          <div class="about-block">
-            <h3 class="about-label" data-i18n="about_who_h">Who I work with</h3>
-            <p class="about-text" data-i18n="about_who">International retail and consumer brands, among them L’Oréal, VICHY, La Roche-Posay, NIVEA and Royal Canin, as well as agencies, fabricators and in-house marketing teams.</p>
-          </div>
-          <div class="about-block">
-            <h3 class="about-label" data-i18n="about_how_h">How I work</h3>
-            <p class="about-text" data-i18n="about_how">I start from the brief and the shelf, build the concept in 2D and 3D, and finish with files a fabricator can produce without questions: materials, print specifications, handover. Blender and AI-assisted production shorten the route, not the standard.</p>
-          </div>
-          <ul class="service-list" aria-label="Services">
-            <li><span data-i18n="svc_1">Branding</span></li>
-            <li><span data-i18n="svc_2">Graphic design</span></li>
-            <li><span data-i18n="svc_3">3D visualization</span></li>
-            <li><span data-i18n="svc_4">Trade fair design</span></li>
-            <li><span data-i18n="svc_5">POS &amp; retail concepts</span></li>
-            <li><span data-i18n="svc_6">Print production</span></li>
-            <li><span data-i18n="svc_7">Packaging</span></li>
-            <li><span data-i18n="svc_8">Signage</span></li>
-            <li><span data-i18n="svc_9">Motion design</span></li>
-            <li><span data-i18n="svc_10">AI visuals</span></li>
-            <li><span data-i18n="svc_11">Workflow automation</span></li>
-          </ul>
         </div>
+      </div>
       </div>
     </section>
 
     <section id="work" class="work" aria-labelledby="work-title">
+      <div class="wrap">
       <div class="section-head">
         <h2 id="work-title" data-i18n="work_title">Portfolio</h2>
         <p class="count" data-i18n="work_count">04 projects</p>
@@ -158,11 +151,11 @@
           </div>
         </article>
       </div>
+      </div>
     </section>
 
-
-
     <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap">
       <h2 id="contact-title" data-i18n="contact_title">Contact</h2>
       <div class="contact-grid">
         <div>
@@ -188,25 +181,26 @@
           </form>
         </div>
       </div>
+      </div>
     </section>
 
     </main>
 
   <footer class="site-footer">
-    <p class="footer-copy">© 2026 Danylo Mikhnievych</p>
+    <p>© 2026 Danylo Mikhnievych</p>
+    <p class="footer-credit">Icons: Solar by 480 Design, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
     <nav class="footer-nav" aria-label="Footer">
-      <a href="mailto:d.mikhnievych@gmail.com">d.mikhnievych@gmail.com</a>
-      <a href="https://linkedin.com/in/danylo-mikhnievych" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="impressum.html" data-i18n="foot_imprint">Imprint</a>
       <a href="datenschutz.html" data-i18n="foot_privacy">Privacy</a>
+      <a href="https://linkedin.com/in/danylo-mikhnievych" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:d.mikhnievych@gmail.com">E-mail</a>
     </nav>
-    <p class="footer-credit">Icons: Solar by 480 Design, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
   </footer>
 
-  <script src="js/i18n.js?v=202612011800"></script>
-  <script src="js/reveal.js?v=202612011800"></script>
-  <script src="js/nav.js?v=202612011800"></script>
-  <script src="js/contact-form.js?v=202612011800"></script>
-  <script type="module" src="js/hero3d.js?v=202612011800"></script>
+  <script src="js/i18n.js?v=202612011945"></script>
+  <script src="js/reveal.js?v=202612011945"></script>
+  <script src="js/nav.js?v=202612011945"></script>
+  <script src="js/contact-form.js?v=202612011945"></script>
+  <script type="module" src="js/hero3d.js?v=202612011945"></script>
 </body>
 </html>

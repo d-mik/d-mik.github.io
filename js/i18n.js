@@ -6,8 +6,6 @@
     en: {
       hero_h1: "From concept to production.",
       hero_lead: "Senior designer for international retail brands, from the first idea to the production file.",
-      disc_1: "Graphic", disc_2: "3D", disc_3: "Branding", disc_4: "Print", disc_5: "POS", disc_6: "Trade fair", disc_7: "Video", disc_8: "Motion",
-      tools_label: "Tools",
       about_who_h: "Who I work with",
       about_who: "International retail and consumer brands, among them L’Oréal, VICHY, La Roche-Posay, NIVEA and Royal Canin, as well as agencies, fabricators and in-house marketing teams.",
       about_how_h: "How I work",
@@ -40,8 +38,6 @@
     de: {
       hero_h1: "Vom Konzept bis zur Produktion.",
       hero_lead: "Senior Designer für internationale Retail-Marken, von der ersten Idee bis zur Produktionsdatei.",
-      disc_1: "Grafik", disc_2: "3D", disc_3: "Branding", disc_4: "Druck", disc_5: "POS", disc_6: "Messe", disc_7: "Video", disc_8: "Motion",
-      tools_label: "Werkzeuge",
       about_who_h: "Mit wem ich arbeite",
       about_who: "Internationale Retail- und Konsumgütermarken, darunter L’Oréal, VICHY, La Roche-Posay, NIVEA und Royal Canin, sowie Agenturen, Werbetechniker und interne Marketingteams.",
       about_how_h: "Wie ich arbeite",

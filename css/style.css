@@ -1,6 +1,11 @@
-/* Display face for headings (Latin and German only, no Cyrillic).
-   Files are the OTF as supplied by the vendor (not converted). If the vendor WOFF2 are
-   added later, list them first in each src. */
+/* ==========================================================================
+   Portfolio of Danylo Mikhnievych
+   One fluid system: sizes follow the viewport through clamp(), the layout has
+   a single switch (row from 900px, centred column below). Page margins are
+   equal on both sides; the vertical name sits in the middle of the right one.
+   Fonts: Dina Chaumont Display (headings) and Instrument Sans (text). Nothing else.
+   ========================================================================== */
+
 @font-face {
   font-family: "Dina Chaumont Display";
   src: url("../fonts/DinaChaumont-DisplayLight.otf") format("opentype");
@@ -17,41 +22,37 @@
   font-weight: 700; font-style: normal; font-display: swap;
 }
 
-/* ==========================================================================
-   Tokens: palette from the reference template (its :root, HSL as is).
-   Type scale: six sizes only. Accent (primary) is reserved for two
-   elements: the hero headline and the e-mail link. Everything else is
-   ink or muted.
-   ========================================================================== */
+/* Tokens ------------------------------------------------------------------ */
 :root {
   --background: hsl(30 25% 94%);
   --foreground: hsl(0 0% 15%);
   --muted: hsl(30 15% 88%);
   --muted-foreground: hsl(0 0% 34%);
   --primary: hsl(0 72% 47%);
-  --line: hsl(0 0% 15% / 0.1);
+  --tint: hsl(12 90% 88%);
+  --surface: hsl(30 30% 97.5%);
   --line-strong: hsl(0 0% 15% / 0.18);
-  --radius: 0.25rem;
 
   --font-display: "Dina Chaumont Display", "Instrument Sans", sans-serif;
   --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --fs-hero: clamp(44px, 7vw, 72px);
-  --fs-h2: clamp(40px, 5.5vw, 60px);
-  --fs-h3: 24px;
-  --fs-lead: 24px;
-  --fs-body: 16px;
-  --fs-small: 14px;
+  --fs-h1: clamp(38px, 6.2vw, 112px);
+  --fs-h2: clamp(36px, 4.4vw, 72px);
+  --fs-h3: clamp(20px, 1.6vw, 28px);
+  --fs-lead: clamp(18px, 1.7vw, 30px);
+  --fs-text: clamp(16px, 1.2vw, 22px);
+  --fs-small: clamp(13px, 1vw, 16px);
 
-  --content: 768px;
-  --gutter: 16px;
-  --pad-x: 32px;
+  --pad: clamp(44px, 4.5vw, 80px);
+  --hh: 64px;
+  --fh: 80px;
+  --pad-x: var(--pad);
+  --maxw: 1360px;
+  --gap: clamp(32px, 5vw, 96px);
   color-scheme: light;
 }
 
-/* ==========================================================================
-   Base
-   ========================================================================== */
+/* Base -------------------------------------------------------------------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 
@@ -60,23 +61,15 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: var(--fs-body);
+  font-size: var(--fs-text);
   line-height: 1.5;
   overflow-x: hidden;
 }
 
-img { max-width: 100%; display: block; }
+img { display: block; max-width: 100%; }
 a { color: inherit; }
-
-::selection {
-  background: hsl(0 72% 47% / 0.18);
-  color: var(--foreground);
-}
-
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 3px;
-}
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
 
 h1, h2, h3 {
   margin: 0;
@@ -84,259 +77,192 @@ h1, h2, h3 {
   font-weight: 400;
   color: var(--foreground);
 }
-
 h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -0.01em; color: var(--primary); }
 h3 { font-size: var(--fs-h3); line-height: 1.2; }
 
-p { margin: 0; }
+::selection { background: hsl(0 72% 47% / 0.18); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 
-/* ==========================================================================
-   Header: nav left, language switch, brand on the right (vertical)
-   ========================================================================== */
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; }
+
+/* Header and brand -------------------------------------------------------- */
 .site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  height: var(--hh);
+  padding-inline: var(--pad);
   display: flex;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: space-between;
   gap: 24px;
-  padding: 32px var(--gutter) 0;
-}
-
-.site-nav {
-  order: 1;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  padding-top: 8px;
-}
-
-.site-nav a {
+  background: var(--background);
   font-size: var(--fs-small);
+}
+
+.site-nav { display: flex; gap: clamp(16px, 2vw, 28px); }
+.site-nav a {
   text-decoration: none;
   text-transform: lowercase;
   color: var(--muted-foreground);
-  transition: color 200ms cubic-bezier(0.32, 0.72, 0, 1);
+  transition: color 200ms ease;
 }
-
 .site-nav a:hover { color: var(--foreground); }
+.site-nav a[aria-current="true"] { color: var(--foreground); font-weight: 600; }
 
-.lang-switch {
-  order: 2;
-  margin-left: auto;
-  display: flex;
-  gap: 12px;
-  padding-top: 8px;
-}
-
+.lang-switch { display: flex; gap: 12px; }
 .lang-switch button {
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
-  font-size: var(--fs-small);
   color: var(--muted-foreground);
   cursor: pointer;
 }
-
 .lang-switch button:hover { color: var(--foreground); }
+.lang-switch button[aria-pressed="true"] { color: var(--primary); font-weight: 600; }
 
-.lang-switch button[aria-pressed="true"] {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 6px;
-}
+.site-nav a, .lang-switch button { position: relative; }
+.site-nav a::after, .lang-switch button::after { content: ""; position: absolute; inset: -12px -10px; }
 
 .brand {
   position: fixed;
-  top: 32px;
-  right: var(--gutter);
+  top: calc(var(--hh) * 0.3);
+  /* Out of flow and scaled with the page margin: it sits in the middle of the
+     right margin and never takes part in centring any block. */
+  right: calc(var(--pad) * 0.275);
   z-index: 20;
-  order: 3;
-  writing-mode: vertical-rl;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: var(--fs-h3);
+  font-size: calc(var(--pad) * 0.45);
   line-height: 1;
-  color: var(--primary);
-  text-decoration: none;
+  writing-mode: vertical-rl;
   text-transform: lowercase;
+  text-decoration: none;
+  color: var(--primary);
 }
 
-/* ==========================================================================
-   Layout container
-   ========================================================================== */
-.hero,
-.work,
-.about,
-.services,
-.contact {
-  width: 100%;
-  max-width: calc(var(--content) + 2 * var(--pad-x));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+/* Screens: each fills the visible area below the header and centres its content */
+.screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--hh) + 24px) var(--pad) 24px;
+  display: flex;
+  align-items: center;
 }
 
-@media (min-width: 768px) {
-  .hero, .work, .about, .services, .contact { padding-inline: var(--pad-x); }
+/* Hero: text + directions left, ship right ---------------------------------- */
+.hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--gap);
+  align-items: center;
 }
-
-/* ==========================================================================
-   Hero
-   ========================================================================== */
-.hero { padding-block: 112px 96px; }
 
 .hero h1 {
-  font-size: var(--fs-hero);
+  font-size: var(--fs-h1);
   font-weight: 300;
   line-height: 1.02;
   letter-spacing: -0.02em;
   color: var(--primary);
-  max-width: 16ch;
 }
 
 .lead {
-  margin-top: 32px;
-  max-width: 40ch;
+  margin-top: clamp(16px, 2.4vw, 32px);
+  max-width: 34ch;
   font-size: var(--fs-lead);
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--muted-foreground);
 }
 
-/* ==========================================================================
-   Section heads
-   ========================================================================== */
-.section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 40px;
-}
-
-.count {
-  font-size: var(--fs-small);
-  color: var(--muted-foreground);
-}
-
-/* ==========================================================================
-   Work: stacked cases, hairline between them
-   ========================================================================== */
-.work { padding-block: 96px; border-top: 1px solid var(--line); }
-
-.grid { display: flex; flex-direction: column; }
-
-.project {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding-bottom: 48px;
-  margin-bottom: 48px;
-  border-bottom: 1px solid var(--line);
-}
-
-.project:last-child { border-bottom: 0; margin-bottom: 0; }
-
-/* Visuals break out of the text column: full device width on phones,
-   centred up to 1024px on larger screens. Text keeps the gutter. */
-.ph {
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100vw, 1024px);
-  aspect-ratio: var(--ratio, 4 / 3);
-  display: grid;
-  place-items: center;
-  background: var(--muted);
-  color: var(--muted-foreground);
-  border-radius: 0;
-  font-size: var(--fs-small);
-}
-
-.meta { display: flex; flex-direction: column; gap: 12px; }
-
-.meta > p:not(.tags) {
-  font-size: var(--fs-body);
-  color: var(--muted-foreground);
-}
-
-.year {
-  font-size: var(--fs-small);
-  color: var(--muted-foreground);
-}
-
-/* Tags and tools: neutral pills, no accent */
-.tags {
+.service-list {
+  margin-top: clamp(20px, 3vw, 44px);
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  gap: 10px;
 }
-
-.tags span,
-.tools li,
 .service-list li {
-  font-size: var(--fs-small);
-  line-height: 1.4;
-  color: var(--primary);
-  border: 1px solid hsl(0 72% 47% / 0.35);
+  padding: 0.55em 1.2em;
   border-radius: 999px;
-  padding: 6px 14px;
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.3;
 }
+.service-list li:nth-child(4n+1) { background: var(--primary); color: #fff; }
+.service-list li:nth-child(4n+2) { background: var(--foreground); color: var(--background); }
+.service-list li:nth-child(4n+3) { background: var(--tint); }
 
-/* ==========================================================================
-   About
-   ========================================================================== */
-.about { padding-block: 0 96px; }
-
-.about-body {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+.hero-3d {
+  width: 100%;
+  height: clamp(280px, 62dvh, 720px);
+  touch-action: pan-y;
 }
+.hero-3d canvas { display: block; width: 100% !important; height: 100% !important; }
 
-/* Portrait and text share one row: the figure stretches to the full height of
-   the right column (text on top, service list at the bottom). Phones stack. */
+/* About: portrait left, text and tools right ------------------------------------ */
+.about .wrap > h2 { margin-bottom: clamp(20px, 3dvh, 40px); }
+
 .about-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--gap);
+  align-items: center;
 }
 
 .portrait {
   position: relative;
   width: fit-content;
-  margin: 0;
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-end;
-  min-height: 0;
+  margin: 0 0 32px;
+  justify-self: center;
 }
-
 .portrait img {
-  display: block;
-  height: clamp(420px, 60vh, 600px);
+  height: clamp(300px, 60dvh, 720px);
   width: auto;
-  max-width: 100%;
 }
 
-.about-side {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 32px;
-  min-width: 0;
-}
+.about-side { display: flex; flex-direction: column; gap: clamp(20px, 3dvh, 36px); min-width: 0; }
+.about-text { max-width: 52ch; line-height: 1.5; }
+.about-block h3 { margin-bottom: 8px; font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-text); line-height: 1.3; }
 
-@media (min-width: 768px) {
-  .about-intro {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 56px;
-  }
-  .portrait img {
-    height: 100%;
-    width: auto;
-  }
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 640px;
+}
+.tool-grid li { display: grid; place-items: center; }
+.tool-grid img { width: 100%; max-width: 52px; height: auto; aspect-ratio: 1; }
+
+/* Portrait scan: one pass over the figure, masked by the cut-out itself */
+.portrait .scan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: url("../assets/portrait.webp") center / contain no-repeat;
+          mask: url("../assets/portrait.webp") center / contain no-repeat;
+}
+.portrait .scan-line {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(-100%);
+  background: linear-gradient(180deg,
+    transparent calc(100% - 48px),
+    hsl(230 90% 80% / 0.14) calc(100% - 3px),
+    hsl(0 0% 100% / 0.95) 100%);
+  box-shadow: 0 0 14px 1px hsl(230 90% 75% / 0.45);
+}
+.portrait.is-scanned .scan-line { animation: portrait-scan 3000ms infinite; }
+
+@keyframes portrait-scan {
+  0%   { transform: translateY(-100%); opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  80%  { transform: translateY(0);     opacity: 1; }
+  81%  { transform: translateY(0);     opacity: 0; }
+  100% { transform: translateY(-100%); opacity: 0; }
 }
 
 .portrait-caption {
@@ -346,735 +272,103 @@ p { margin: 0; }
   translate: -50% 0;
   margin-top: 8px;
   font-family: var(--font-display);
-  font-size: var(--fs-body);
+  font-size: var(--fs-small);
   line-height: 1.2;
   color: var(--primary);
   white-space: nowrap;
 }
 
-/* Scan line: one pass over the figure when it enters the viewport.
-   The band is masked by the cut-out itself, so the line never leaves the figure. */
-.portrait .scan {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask: url("../assets/portrait.webp") center / contain no-repeat;
-          mask: url("../assets/portrait.webp") center / contain no-repeat;
-}
-
-.portrait .scan-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 100%;
-  opacity: 0;
-  transform: translateY(-100%);
-  background: linear-gradient(180deg,
-    transparent calc(100% - 48px),
-    hsl(230 90% 80% / 0.14) calc(100% - 3px),
-    hsl(0 0% 100% / 0.95) 100%);
-  box-shadow: 0 0 14px 1px hsl(230 90% 75% / 0.45);
-}
-
-/* 3s cycle: 2.4s pass, then a 0.6s pause with the line hidden */
-.portrait.is-scanned .scan-line {
-  animation: portrait-scan 3000ms infinite;
-}
-
-@keyframes portrait-scan {
-  0%   { transform: translateY(-100%); opacity: 1; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  80%  { transform: translateY(0);     opacity: 1; }
-  81%  { transform: translateY(0);     opacity: 0; }
-  100% { transform: translateY(-100%); opacity: 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .portrait.is-scanned .scan-line { animation: none; opacity: 0; }
-}
-
-/* Hover only where a pointer exists; touch shows the caption at rest */
 @media (hover: hover) and (pointer: fine) {
+  .portrait img { transition: transform 500ms cubic-bezier(0.165, 0.84, 0.44, 1); }
   .portrait:hover img { transform: scale(1.04); }
   .portrait-caption {
     opacity: 0;
     transform: translateY(6px);
-    transition: opacity 300ms cubic-bezier(0.165, 0.84, 0.44, 1), transform 500ms cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition: opacity 300ms ease, transform 500ms cubic-bezier(0.165, 0.84, 0.44, 1);
   }
   .portrait:hover .portrait-caption { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portrait.is-scanned .scan-line { animation: none; opacity: 0; }
   .portrait img, .portrait-caption { transition: none; }
 }
 
-.about-text {
-  max-width: 44ch;
-  font-size: var(--fs-lead);
-  line-height: 1.5;
-  color: var(--foreground);
-}
+/* Work -------------------------------------------------------------------- */
+.work { padding: clamp(64px, 10vw, 140px) var(--pad); }
 
-.tools {
+.section-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: clamp(24px, 4vw, 56px);
 }
+.count { font-size: var(--fs-small); color: var(--muted-foreground); }
 
-.sub-title { margin-bottom: 24px; }
+.grid { display: flex; flex-direction: column; gap: clamp(48px, 7vw, 112px); }
 
-.timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
+.project { display: flex; flex-direction: column; gap: 24px; }
 
-.timeline li {
+.ph {
+  width: 100%;
+  aspect-ratio: var(--ratio, 4 / 3);
   display: grid;
-  gap: 8px;
-  padding-block: 24px;
-  border-top: 1px solid var(--line);
-}
-
-.timeline li:last-child { border-bottom: 1px solid var(--line); }
-
-.exp-period {
+  place-items: center;
+  background: var(--muted);
+  color: var(--muted-foreground);
   font-size: var(--fs-small);
-  color: var(--muted-foreground);
 }
 
-.exp-role {
-  font-size: var(--fs-body);
-  font-weight: 600;
+.meta { display: flex; flex-direction: column; gap: 12px; }
+.meta > p:not(.tags) { color: var(--muted-foreground); max-width: 60ch; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span {
+  padding: 0.4em 1em;
+  border: 1px solid hsl(0 72% 47% / 0.35);
+  border-radius: 999px;
+  font-size: var(--fs-small);
   line-height: 1.4;
-  color: var(--foreground);
+  color: var(--primary);
 }
 
-.exp-desc {
-  font-size: var(--fs-body);
-  color: var(--muted-foreground);
-}
-
-.about-meta {
-  display: grid;
-  gap: 40px;
-}
-
-.about-meta p {
-  font-size: var(--fs-body);
-  color: var(--muted-foreground);
-}
-
-@media (min-width: 768px) {
-  .about-meta { grid-template-columns: 1fr 1fr; gap: 48px; }
-}
-
-/* ==========================================================================
-   Services
-   ========================================================================== */
-.services { padding-block: 0 96px; }
-
-.service-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* ==========================================================================
-   Contact: two columns on desktop; icons in a fixed column; the plus
-   sign of phone numbers hangs so digits align with the lines above
-   and below.
-   ========================================================================== */
+/* Contact ------------------------------------------------------------------ */
 .contact {
-  padding-block: 96px;
-  border-top: 1px solid var(--line);
+  min-height: calc(100dvh - var(--fh));
+  padding: clamp(64px, 8vw, 120px) var(--pad);
+  display: flex;
+  align-items: center;
 }
-
-.contact h2 { margin-bottom: 40px; }
+.contact h2 { margin-bottom: clamp(24px, 4vw, 48px); }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 48px;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
 }
+.contact-grid h3 { margin-bottom: 20px; }
 
-@media (min-width: 768px) {
-  .contact-grid { grid-template-columns: 1fr 1fr; gap: 64px; }
-}
+.contact-line, .inquiry { color: var(--muted-foreground); line-height: 1.45; margin-bottom: 24px; }
 
-.contact-grid h3 { margin-bottom: 24px; }
-
-.contact-line {
-  font-size: var(--fs-body);
-  line-height: 1.45;
-  color: var(--muted-foreground);
-  margin-bottom: 24px;
-}
-
-.inquiry {
-  font-size: var(--fs-body);
-  line-height: 1.45;
-  color: var(--muted-foreground);
-  margin-bottom: 24px;
-}
-
-.contact-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 16px;
-}
-
+.contact-list { display: grid; gap: 16px; }
 .contact-list li {
   display: grid;
   grid-template-columns: 20px 1fr;
   column-gap: 12px;
   align-items: center;
-  font-size: var(--fs-body);
   line-height: 1.45;
 }
-
-.ico {
-  width: 20px;
-  height: 20px;
-  color: var(--primary);
-  flex: 0 0 20px;
-}
-
-/* Accent on the e-mail only, same size as the rest */
-.contact-link {
-  color: var(--primary);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-
-.contact-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-.contact-plain {
-  color: var(--foreground);
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-
-.contact-plain:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-/* Hanging plus: the sign sits in the margin, digits align to the column */
-.hang { margin-left: -0.48em; }
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-.site-footer {
-  max-width: calc(var(--content) + 2 * var(--pad-x));
-  margin-inline: auto;
-  padding: 24px var(--gutter) 48px;
-  border-top: 1px solid var(--line);
-  font-size: var(--fs-small);
-  color: var(--muted-foreground);
-}
-
-@media (min-width: 768px) {
-  .site-footer { padding-inline: var(--pad-x); }
-}
-
-@media (max-width: 480px) {
-  .site-header { gap: 16px; }
-  .site-nav { gap: 16px; }
-  .hero { padding-block: 72px 72px; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .site-nav a { transition: color 200ms cubic-bezier(0.32, 0.72, 0, 1); }
-}
-
-/* ==========================================================================
-   One-page screens: hero, about and portfolio snap section by section.
-   Desktop with a fine pointer snaps strictly; touch devices snap loosely.
-   ========================================================================== */
-html { scroll-snap-type: y proximity; }
-
-@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
-  html { scroll-snap-type: y mandatory; }
-}
-
-.screen {
-  min-height: 100vh;
-  min-height: 100dvh;
-  scroll-snap-align: start;
-}
-
-.hero {
-  display: flex;
-  flex-direction: column;
-  padding-block: 0;
-}
-
-.hero .site-header {
-  padding: 32px 0 0;
-}
-
-.hero-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 48px 96px;
-}
-
-.about.screen {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: 96px;
-  border-top: 1px solid var(--line);
-}
-
-@media (max-width: 480px) {
-  .hero-body { padding-block: 32px 72px; }
-  .about.screen { padding-block: 72px; }
-}
-
-/* Every top-level section is a snap point, so nav links land on the section top */
-main > section {
-  scroll-snap-align: start;
-}
-
-/* Pinned brand: keep the header's content clear of it on phones */
-@media (min-width: 768px) {
-  .brand { right: var(--pad-x); }
-}
-
-@media (max-width: 767px) {
-  .hero, .about, .work, .contact { padding-right: 48px; }
-}
-
-/* Caption clears the scaled figure on hover */
-.portrait-caption { margin-top: 24px; }
-
-/* Snap points inside the long sections: the top of each case card and the
-   About intro, so scrolling stops on headings instead of mid-section. */
-.project,
-.about-intro,
-.contact-grid {
-  scroll-snap-align: start;
-}
-
-/* ==========================================================================
-   About fits the screen: one screen on desktop (the figure is sized to the
-   remaining height); two screens on phones (figure, then text and services).
-   ========================================================================== */
-@media (min-width: 768px) {
-  .about.screen {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
-    padding-block: 48px;
-    box-sizing: border-box;
-    justify-content: flex-start;
-  }
-
-  .about .section-head { margin-bottom: 32px; }
-
-  .about .about-intro {
-    flex: 1 1 auto;
-    min-height: 0;
-  }
-
-  .about .portrait {
-    height: 100%;
-    min-height: 0;
-    align-items: flex-end;
-  }
-
-  .about .portrait img {
-    height: 100%;
-    width: auto;
-    max-width: none;
-  }
-}
-
-@media (max-width: 767px), (max-height: 560px) {
-  .about.screen {
-    height: auto;
-    min-height: 0;
-    padding-block: 24px 0;
-    justify-content: flex-start;
-  }
-
-  .about .section-head { margin-bottom: 16px; }
-
-  .about .about-intro {
-    display: block;
-  }
-
-  .about .portrait {
-    height: calc(100dvh - 120px);
-    min-height: 0;
-    width: 100%;
-    align-items: flex-end;
-    justify-content: center;
-  }
-
-  .about .portrait img {
-    height: 100%;
-    width: auto;
-  }
-
-  .about .about-side {
-    min-height: 100dvh;
-    padding-top: 48px;
-    justify-content: flex-start;
-    box-sizing: border-box;
-  }
-
-  .about .about-side { scroll-snap-align: start; }
-}
-
-/* Fit tuning: text and pills tighten so the About text column fits the screen */
-@media (min-width: 768px) {
-  .about.screen { padding-block: 40px; }
-  .about .about-text { font-size: 20px; line-height: 1.45; }
-  .about .service-list { gap: 6px; }
-  .about .service-list li { padding: 4px 12px; }
-  .about .about-side { gap: 24px; }
-}
-
-@media (max-width: 767px), (max-height: 560px) {
-  .about .portrait { height: calc(100dvh - 100px); }
-  .about .about-side { min-height: 100dvh; padding-top: 24px; }
-}
-
-@media (max-width: 767px), (max-height: 560px) {
-  .about .about-text { font-size: 18px; line-height: 1.45; }
-  .about .service-list { gap: 6px; }
-  .about .service-list li { font-size: 13px; padding: 4px 10px; }
-}
-
-@media (max-width: 767px), (max-height: 560px) {
-  .about .portrait { height: calc(100dvh - 83px); }
-}
-
-/* Sections keep symmetric gutters so full-bleed covers reach both screen edges.
-   Only the text blocks reserve room on the right for the pinned brand. */
-@media (max-width: 767px) {
-  .hero, .about, .work, .contact { padding-right: var(--gutter); }
-  .hero-body, .work .section-head, .work .meta, .about .section-head,
-  .about-side, .contact > h2, .contact-grid, .site-footer {
-    padding-right: 48px;
-  }
-  .work .project { padding-right: 0; }
-}
-
-/* Final word on the compact About: phones and short landscape screens.
-   The heading height is explicit, so the figure height is exact:
-   first screen = 24px + heading + 16px + figure = 100dvh, second = text. */
-@media (max-width: 767px), (max-height: 560px) {
-  .about.screen { height: auto; min-height: 0; padding-block: 24px 0; }
-  .about .section-head { height: calc(var(--fs-h2) * 1.1); margin-bottom: 16px; }
-  .about .portrait { height: calc(100dvh - 24px - var(--fs-h2) * 1.1 - 16px); }
-  .about .about-side { min-height: 100dvh; padding-top: 24px; }
-}
-
-/* ==========================================================================
-   Responsive polish: one container that grows with the screen, covers that
-   share its edges, a hero headline that scales, no brand collisions on phones.
-   ========================================================================== */
-:root { --fs-hero: clamp(44px, 6.4vw, 96px); }
-
-@media (min-width: 1100px) { :root { --content: 960px; } }
-@media (min-width: 1440px) { :root { --content: 1120px; } }
-
-/* Covers share the left and right edges of the text column on large screens
-   and run edge to edge on phones. */
-.ph { width: min(100vw, var(--content)); }
-
-.hero h1 { max-width: 18ch; }
-.about-text { max-width: 48ch; }
-
-@media (max-width: 767px) {
-  /* the pinned brand must not sit on top of the language switch */
-  .hero .site-header { padding: 32px 48px 0 0; }
-}
-
-@media (max-width: 767px), (max-height: 560px) {
-  /* second About screen: content centred in the screen instead of hugging the top */
-  .about .about-side { justify-content: center; padding-block: 24px 48px; }
-}
-
-/* Short landscape screens are phones: covers run edge to edge there too */
-@media (max-height: 560px) {
-  .ph { width: 100vw; }
-}
-
-/* Landscape phones are wider than 767px but just as short: reserve room for the pinned brand there too */
-@media (max-height: 560px) {
-  .hero .site-header { padding: 32px 48px 0 0; }
-  .hero-body, .work .section-head, .work .meta, .about .section-head,
-  .about-side, .contact > h2, .contact-grid, .site-footer {
-    padding-right: 48px;
-  }
-  .work .project { padding-right: 0; }
-}
-
-/* ==========================================================================
-   Wide screens: the content frame grows with the window instead of staying a
-   narrow box in the middle. Side margins scale with the viewport, the pinned
-   brand sits in the right margin next to the content, works go in two columns.
-   ========================================================================== */
-:root {
-  --page-pad: clamp(32px, 6vw, 112px);
-  --fs-hero: clamp(44px, 6.4vw, 120px);
-}
-
-@media (min-width: 768px) {
-  :root {
-    --pad-x: var(--page-pad);
-    --content: min(1680px, calc(100vw - 2 * var(--page-pad)));
-  }
-  .brand { right: calc(var(--page-pad) / 2 - 12px); }
-}
-
-@media (min-width: 768px) and (min-height: 561px) {
-  .ph { left: auto; transform: none; width: 100%; }
-}
-
-@media (min-width: 1100px) and (min-height: 561px) {
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 32px;
-    align-items: start;
-  }
-  .about-intro { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-}
-
-@media (min-width: 1440px) and (min-height: 561px) {
-  .about .about-text { font-size: clamp(20px, 1.45vw, 30px); max-width: 52ch; }
-  .about .service-list li { font-size: 15px; padding: 5px 14px; }
-}
-
-/* ==========================================================================
-   Proportional type: every step of the scale grows with the window, so the
-   hero, headings, text, menu and the pinned name keep the same relationship
-   on a laptop and on a large monitor. Lower bounds equal the phone sizes.
-   ========================================================================== */
-:root {
-  --fs-small: clamp(14px, calc(0.42vw + 8px), 22px);
-  --fs-body:  clamp(16px, calc(0.56vw + 8px), 28px);
-  --fs-lead:  clamp(24px, calc(0.9vw + 11px), 44px);
-  --fs-h3:    clamp(24px, calc(0.9vw + 11px), 44px);
-  --fs-h2:    clamp(40px, 4vw, 96px);
-  --fs-hero:  clamp(44px, 6.4vw, 160px);
-  --fs-brand: clamp(24px, 2.1vw, 60px);
-}
-
-.brand { font-size: var(--fs-brand); }
-
-@media (min-width: 768px) {
-  .brand { right: calc(var(--page-pad) / 2 - 0.5em); }
-  .about .about-text { font-size: calc(var(--fs-lead) * 0.85); }
-}
-
-@media (min-width: 768px) and (min-height: 561px) {
-  .about .service-list li { font-size: var(--fs-small); padding: 0.3em 0.85em; }
-}
-
-/* Two-column works: one cover ratio, so the row stays even */
-@media (min-width: 1100px) and (min-height: 561px) {
-  .grid .ph { aspect-ratio: 3 / 2; }
-}
-
-/* Large monitors have the height for a full-size About text */
-@media (min-width: 1600px) and (min-height: 900px) {
-  .about .about-text { font-size: var(--fs-lead); }
-}
-
-
-/* ==========================================================================
-   Polish pass: first-screen action, facts, grouped services, 44px hit areas,
-   current-section state. Red text darkened to pass AA (4.78:1 on the page).
-   ========================================================================== */
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 32px;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 1.6em;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: var(--fs-body);
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-  transition: background-color 280ms cubic-bezier(0.32, 0.72, 0, 1),
-              border-color 280ms cubic-bezier(0.32, 0.72, 0, 1),
-              transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.btn:active { transform: scale(0.98); }
-
-.btn--primary { background: var(--primary); color: #fff; }
-.btn--primary:hover { background: hsl(0 72% 40%); }
-
-.btn--ghost { border-color: var(--line-strong); color: var(--foreground); }
-.btn--ghost:hover { border-color: var(--foreground); }
-
-.hero-clients {
-  margin-top: 28px;
-  max-width: 62ch;
-  font-size: var(--fs-small);
-  line-height: 1.5;
-  color: var(--muted-foreground);
-}
-
-/* Facts fill what used to be an empty stretch in the About column */
-.facts {
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.facts dt {
-  font-family: var(--font-display);
-  font-size: clamp(32px, calc(var(--fs-h2) * 0.8), 72px);
-  line-height: 1;
-  color: var(--primary);
-}
-
-.facts dd {
-  margin: 8px 0 0;
-  font-size: var(--fs-small);
-  line-height: 1.35;
-  color: var(--muted-foreground);
-}
-
-/* 44px hit areas without moving the layout */
-.site-nav a,
-.lang-switch button,
-.contact-link,
-.contact-plain { position: relative; }
-
-.site-nav a::after,
-.lang-switch button::after {
-  content: "";
-  position: absolute;
-  inset: -12px -13px;
-}
-
-.contact-link::after,
-.contact-plain::after {
-  content: "";
-  position: absolute;
-  inset: -11px 0;
-}
-
-/* Current section in the menu */
-.site-nav a[aria-current="true"] {
-  color: var(--foreground);
-  text-decoration: underline;
-  text-decoration-color: var(--primary);
-  text-underline-offset: 6px;
-}
-
-@media (max-width: 767px) {
-  .facts { gap: 16px; }
-  .facts dd { font-size: 13px; }
-}
-
-/* Short landscape screens: no room for the facts row */
-@media (max-height: 560px) {
-  .facts { display: none; }
-}
-
-/* Hero fits the screen on short laptops, short landscape phones and narrow phones */
-@media (min-width: 768px) and (max-height: 760px) {
-  .hero-body { padding-block: 32px 56px; }
-  .hero-cta { margin-top: 24px; }
-  .hero-clients { margin-top: 20px; }
-}
-
-@media (max-height: 560px) {
-  .hero h1 { font-size: clamp(28px, 9vh, 56px); }
-  .lead { font-size: 16px; margin-top: 16px; }
-  .hero-cta { margin-top: 16px; }
-  .hero-clients { display: none; }
-  .hero-body { padding-block: 16px 24px; }
-}
-
-@media (max-width: 400px) {
-  :root { --fs-lead: 20px; }
-}
-
-/* ==========================================================================
-   Services as tiles: larger text, a red Solar icon, a soft surface one step
-   lighter than the page. Not interactive, so no hover state.
-   ========================================================================== */
-.about .service-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.about .service-list li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  padding: 12px 16px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: hsl(30 30% 97.5%);
-  color: var(--foreground);
-  font-size: var(--fs-body);
-  line-height: 1.3;
-}
-
-.svc-ico {
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
-  color: var(--primary);
-}
-
-@media (max-width: 380px) {
-  .about .service-list { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* ==========================================================================
-   Contact form: one field and a send button inside a single pill
-   ========================================================================== */
-.lead-form {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  max-width: 520px;
-  margin-top: 28px;
-}
-
-.lead-label {
-  font-size: var(--fs-small);
-  line-height: 1.45;
-  color: var(--muted-foreground);
-}
+.ico { width: 20px; height: 20px; color: var(--primary); }
+
+.contact-link, .contact-plain { position: relative; text-decoration: none; overflow-wrap: anywhere; }
+.contact-link { color: var(--primary); }
+.contact-link:hover, .contact-plain:hover { text-decoration: underline; text-underline-offset: 4px; }
+.contact-link::after, .contact-plain::after { content: ""; position: absolute; inset: -11px 0; }
+
+/* Contact form: one field and a send button in a single pill */
+.lead-form { position: relative; display: grid; gap: 10px; max-width: 520px; }
+.lead-label { font-size: var(--fs-small); line-height: 1.45; color: var(--muted-foreground); }
 
 .lead-field {
   display: flex;
@@ -1083,353 +377,96 @@ main > section {
   padding: 5px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: hsl(30 30% 97.5%);
-  transition: border-color 280ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  background: var(--surface);
+  transition: border-color 280ms ease, box-shadow 280ms ease;
 }
-
-.lead-field:focus-within {
-  border-color: var(--foreground);
-  box-shadow: 0 0 0 3px hsl(0 72% 47% / 0.16);
-}
+.lead-field:focus-within { border-color: var(--foreground); box-shadow: 0 0 0 3px hsl(0 72% 47% / 0.16); }
 
 .lead-field input {
   flex: 1;
   min-width: 0;
+  width: 100%;
   height: 46px;
   padding: 0 16px;
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: var(--fs-body);
   color: var(--foreground);
 }
-
 .lead-field input:focus-visible { outline: none; }
 .lead-field input::placeholder { color: var(--muted-foreground); }
 
-.lead-send {
-  min-height: 46px;
-  padding: 0 1.25em;
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 46px;
+  padding: 0 1.4em;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1;
   cursor: pointer;
-  font-family: inherit;
+  transition: background-color 280ms ease, transform 280ms ease;
 }
+.btn:active { transform: scale(0.98); }
+.btn--primary { background: var(--primary); color: #fff; }
+.btn--primary:hover { background: hsl(0 72% 40%); }
+.btn:disabled { opacity: 0.6; cursor: progress; }
+.send-ico { width: 18px; height: 18px; }
 
-.lead-send:disabled { opacity: 0.6; cursor: progress; }
-
-.send-ico { width: 18px; height: 18px; color: currentColor; }
-
-.lead-status {
-  min-height: 1.45em;
-  font-size: var(--fs-small);
-  line-height: 1.45;
-  color: var(--muted-foreground);
-}
-
+.lead-status { min-height: 1.45em; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-foreground); }
 .lead-form[data-state="error"] .lead-status { color: var(--primary); }
 .lead-form[data-state="error"] .lead-field { border-color: var(--primary); }
 .lead-form[data-state="sent"] .lead-status { color: var(--foreground); }
-
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
-/* Sections reached by the menu get focus for keyboard users; no ring on them */
-section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
-
-/* ==========================================================================
-   Phones in portrait: a smaller astronaut, text follows on the same screen
-   ========================================================================== */
-@media (max-width: 767px) {
-  .about .portrait { height: min(50dvh, 420px); }
-  .about .about-side {
-    min-height: 0;
-    padding-block: 64px 48px;
-    justify-content: flex-start;
-    scroll-snap-align: none;
-  }
-}
-
-/* The form shrinks with its column; the input never forces width */
-.lead-form { grid-template-columns: minmax(0, 1fr); }
-.lead-field input { width: 100%; }
-
-/* Phones: one tile per row, so labels stay on one or two lines */
-@media (max-width: 480px) {
-  .about .service-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .about .service-list li { min-height: 52px; }
-}
-
-/* Short landscape screens: compact tiles in three columns */
-@media (max-height: 560px) {
-  .about .service-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  .about .service-list li { min-height: 40px; padding: 8px 10px; gap: 8px; font-size: 13px; border-radius: 12px; }
-  .svc-ico { flex-basis: 18px; width: 18px; height: 18px; }
-}
-
-/* Services: name-only blobs, larger than the old pills, soft surface, no icons */
-.about .service-list {
+/* Footer: one compact row -------------------------------------------------------- */
+.site-footer {
+  min-height: var(--fh);
+  padding: 20px var(--pad);
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-}
-
-.about .service-list li {
-  display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  padding: 10px 20px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: hsl(30 30% 97.5%);
-  color: var(--foreground);
-  font-size: var(--fs-body);
-  line-height: 1.3;
-}
-
-@media (max-height: 560px) {
-  .about .service-list { gap: 6px; }
-  .about .service-list li { min-height: 36px; padding: 6px 14px; font-size: 13px; }
-}
-
-/* Blobs keep their shape when a long name wraps to two lines on phones */
-.about .service-list li { border-radius: 24px; }
-
-/* Hero: text left, interactive 3D right; stacked on phones */
-.hero-body { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 24px; }
-.hero-3d { position: relative; width: 100%; height: 42vh; min-height: 260px; cursor: grab; touch-action: none; }
-.hero-3d:active { cursor: grabbing; }
-.hero-3d canvas { display: block; width: 100% !important; height: 100% !important; }
-@media (min-width: 900px) {
-  .hero-body { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px; }
-  .hero-3d { height: min(68vh, 720px); }
-}
-@media (max-height: 560px) { .hero-3d { display: none; } }
-@media (max-width: 899px) { .hero-3d { height: 34vh; min-height: 220px; } }
-
-/* ==========================================================================
-   Hero balance on large screens: smaller headline, larger 3D stage
-   ========================================================================== */
-.hero h1 { font-size: clamp(40px, 4.4vw, 92px); max-width: 15ch; }
-
-@media (min-width: 900px) {
-  .hero-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hero-3d { height: min(72vh, 820px); }
-}
-
-/* ==========================================================================
-   Pinned top bar: menu and language stay visible on a solid page-colour band
-   ========================================================================== */
-:root { --bar-h: 72px; }
-
-html { scroll-padding-top: var(--bar-h); }
-
-.hero .site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 15;
-  height: var(--bar-h);
-  align-items: center;
-  padding: 0 max(var(--gutter), calc((100vw - var(--content)) / 2));
-  background: hsl(30 25% 94% / 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-
-.hero .site-header .site-nav,
-.hero .site-header .lang-switch { padding-top: 0; }
-
-.hero { padding-top: var(--bar-h); }
-
-@media (max-width: 767px), (max-height: 560px) {
-  .hero .site-header { padding: 0 48px 0 var(--gutter); }
-}
-
-/* The bar lives directly under <body>, so no ancestor can stop it being fixed */
-body > .site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 15;
-  height: var(--bar-h);
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  padding: 0 max(var(--gutter), calc((100vw - var(--content)) / 2));
-  background: hsl(30 25% 94% / 0.92);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-body > .site-header .site-nav,
-body > .site-header .lang-switch { padding-top: 0; }
-@media (max-width: 767px), (max-height: 560px) {
-  body > .site-header { padding: 0 48px 0 var(--gutter); }
-}
-
-/* 3D stage: a wide, low box; the camera fits the ship inside it with a 20% margin */
-.hero-3d { height: auto; min-height: 0; aspect-ratio: 16 / 10; }
-@media (min-width: 900px) { .hero-3d { height: auto; max-height: 70vh; } }
-
-/* Phones: the hero ends right under the ship, no full-screen gap */
-@media (max-width: 767px) {
-  .hero.screen { min-height: 0; }
-  .hero-body { flex: none; padding-block: 24px 8px; gap: 8px; }
-}
-
-/* ==========================================================================
-   Content pass v2: hero disciplines and tools, About as text + directions,
-   footer with legal links. Replaces the retired facts, hero-cta and
-   hero-clients rules above (kept only where other rules still depend on them).
-   ========================================================================== */
-.hero h1 { max-width: 12ch; }
-
-.disciplines,
-.tool-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.disciplines { gap: 8px; margin-top: 28px; max-width: 52ch; }
-.disciplines li {
-  padding: 4px 14px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
+  justify-content: space-between;
+  gap: 8px 32px;
   font-size: var(--fs-small);
-  line-height: 1.5;
-  color: var(--foreground);
-}
-
-.tools { margin-top: 32px; }
-.tools-label {
-  margin: 0 0 12px;
-  font-size: var(--fs-small);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--muted-foreground);
 }
-.tool-list { gap: 20px; }
-.tool-list li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--foreground); }
-.tool-ico {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--foreground);
-  color: var(--background);
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1;
-}
-
-@media (max-width: 480px) {
-  .tool-list { gap: 12px 16px; }
-  .tool-ico { width: 38px; height: 38px; font-size: 17px; }
-  .disciplines { margin-top: 20px; }
-  .tools { margin-top: 24px; }
-}
-@media (max-height: 560px) { .disciplines, .tools { display: none; } }
-
-/* About: portrait left (sized to the screen), text on top and directions below */
-.about-block + .about-block { margin-top: 0; }
-.about-label {
-  margin: 0 0 8px;
-  font-family: var(--font-sans);
-  font-size: var(--fs-small);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-.about .about-text { max-width: 56ch; font-size: clamp(17px, 1.3vw, 24px); line-height: 1.5; }
-.about .about-side { justify-content: center; gap: 28px; }
-
-@media (min-width: 768px) {
-  .about.screen { height: auto; min-height: 100dvh; padding-block: 48px; }
-  .about .about-intro { align-items: center; }
-  .about .portrait { height: auto; }
-  .about .portrait img { height: min(66dvh, 620px); width: auto; max-width: 100%; }
-}
-
-/* Directions: bright blobs cycling through the palette */
-.about .service-list {
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 10px;
-}
-.about .service-list li {
-  min-height: 52px;
-  justify-content: center;
-  text-align: center;
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 999px;
-  font-size: var(--fs-small);
-  font-weight: 500;
-  background: var(--muted);
-  color: var(--foreground);
-}
-.about .service-list li:nth-child(4n+1) { background: var(--primary); color: #fff; }
-.about .service-list li:nth-child(4n+2) { background: var(--foreground); color: var(--background); }
-.about .service-list li:nth-child(4n+3) { background: hsl(12 90% 88%); }
-
-@media (max-width: 767px) {
-  .about .about-side { min-height: 0; padding-block: 32px 48px; justify-content: flex-start; }
-  .about .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-/* Footer */
-.site-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 32px;
-}
-.site-footer p { margin: 0; }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .footer-nav a { color: var(--foreground); text-decoration: none; }
 .footer-nav a:hover { color: var(--primary); }
-.footer-credit { flex-basis: 100%; font-size: 12px; }
 
-/* Tools: bare tile + name, no pill chrome */
-.tool-list li { border: 0; padding: 0; background: none; border-radius: 0; }
-.tool-list { flex-wrap: nowrap; gap: 24px; }
-@media (max-width: 480px) { .tool-list { flex-wrap: wrap; } }
+/* Below 900px: one centred column ------------------------------------------------ */
+@media (max-width: 899px) {
+  :root { --hh: 56px; }
 
-/* Tools row: one centred line of app icons under the hero, wraps in even centred rows */
-.hero { display: flex; flex-direction: column; }
-.hero .tools { margin: 0; padding: 0 0 32px; }
-.hero .tool-list {
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 14px clamp(10px, 1.4vw, 22px);
-}
-.hero .tool-list li { flex-direction: column; gap: 6px; width: 64px; text-align: center; font-size: 11px; line-height: 1.2; color: var(--muted-foreground); }
-.hero .tool-list img { width: 48px; height: 48px; display: block; }
-@media (max-width: 480px) {
-  .hero .tool-list li { width: 56px; }
-  .hero .tool-list img { width: 40px; height: 40px; }
-  .hero .tools { padding-bottom: 24px; }
-}
-@media (max-height: 560px) { .hero .tools { display: none; } }
+  .hero-body, .about-intro, .contact-grid { grid-template-columns: minmax(0, 1fr); }
 
-/* Even rows: 20 icons as 2 x 10 on desktop; phones drop the labels and keep tight centred rows */
-@media (min-width: 900px) { .hero .tool-list { max-width: 880px; margin-inline: auto; } }
-@media (max-width: 480px) {
-  .hero .tool-list { gap: 12px; }
-  .hero .tool-list li { width: 40px; }
-  .hero .tool-list li span { display: none; }
+  .hero-body { text-align: center; }
+  .lead { margin-inline: auto; }
+  .service-list { justify-content: center; }
+  .hero-3d { height: clamp(220px, 30dvh, 440px); }
+
+  .about .wrap > h2 { text-align: center; }
+  .portrait img { height: clamp(260px, 46dvh, 460px); }
+  .about-side { align-items: stretch; }
+  .tool-grid { margin-inline: auto; }
+
+  .site-footer { justify-content: center; text-align: center; }
+  .footer-nav { justify-content: center; }
 }
 
-/* Tools row without captions: icons only, names live in alt/title */
-.hero .tool-list li { width: auto; }
-.hero .tool-list img { width: 52px; height: 52px; }
-@media (min-width: 900px) { .hero .tool-list { max-width: 760px; } }
-@media (max-width: 480px) { .hero .tool-list li { width: auto; } .hero .tool-list img { width: 40px; height: 40px; } }
+@media (max-width: 599px) {
+  .tool-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 320px; }
+  .ph { margin-inline: calc(-1 * var(--pad)); width: calc(100% + 2 * var(--pad)); }
+  .project .meta { padding-inline: 0; }
+}
+
+/* Short landscape screens: the hero stays one row, the ship loses height */
+@media (max-height: 560px) and (min-width: 600px) {
+  .hero-3d { height: 60dvh; }
+  .portrait img { height: 52dvh; }
+}
