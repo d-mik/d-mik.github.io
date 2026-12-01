@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <link rel="stylesheet" href="css/style.css?v=202612011945">
+  <link rel="stylesheet" href="css/style.css?v=202612012115">
 </head>
 <body>
   <a class="brand" href="#top">Danylo Mikhnievych</a>
@@ -42,7 +42,7 @@
     <section class="hero screen">
       <div class="wrap hero-body">
         <div class="hero-text">
-          <h1 data-i18n="hero_h1">From concept to production.</h1>
+          <h1 data-i18n="hero_h1" data-i18n-lines style="--chars:14"><span>From concept</span> <span>to production.</span></h1>
           <p class="lead" data-i18n="hero_lead">Senior designer for international retail brands, from the first idea to the production file.</p>
           <ul class="service-list" aria-label="Directions">
             <li><span data-i18n="svc_1">Branding</span></li>
@@ -168,17 +168,11 @@
           </ul>
         </div>
         <div>
-          <h3 data-i18n="inquiry_title">Project inquiries</h3>
-          <p class="inquiry" data-i18n="inquiry_text">Describe the task, the deadline and your budget range.</p>
-          <form class="lead-form" id="lead-form" novalidate>
-            <label class="lead-label" for="lead-contact" data-i18n="form_label">Leave your e-mail or phone and I’ll get back to you.</label>
-            <div class="lead-field">
-              <input id="lead-contact" name="contact" type="text" inputmode="email" autocomplete="email" maxlength="120" required data-i18n-placeholder="form_placeholder" placeholder="E-mail or phone">
-              <button class="btn btn--primary lead-send" type="submit"><span data-i18n="form_send">Send</span><svg class="send-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="m16.245 7.76l5.172-5.171l-.003-.003c-1.187-1.187-3.436-.438-7.935 1.062L8.33 5.364C4.7 6.574 2.885 7.18 2.37 8.067a2.72 2.72 0 0 0 0 2.73c.515.888 2.33 1.493 5.96 2.704c.45.15.957.042 1.294-.291l5.506-5.455a.79.79 0 0 1 1.116.005" clip-rule="evenodd"/><path fill="currentColor" d="m18.635 15.67l1.717-5.15c1.498-4.495 2.248-6.744 1.064-7.932l-5.172 5.171a.79.79 0 0 1-.005 1.117l-5.416 5.367a1.4 1.4 0 0 0-.324 1.426c1.21 3.631 1.815 5.446 2.703 5.962a2.71 2.71 0 0 0 2.73 0c.888-.516 1.493-2.33 2.703-5.962" opacity=".5"/></svg></button>
-            </div>
-            <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <p class="lead-status" role="status" aria-live="polite"></p>
-          </form>
+          <h3 data-i18n="links_title">Links</h3>
+          <ul class="link-list">
+            <li><a class="contact-plain" href="impressum.html" data-i18n="foot_imprint">Imprint</a></li>
+            <li><a class="contact-plain" href="datenschutz.html" data-i18n="foot_privacy">Privacy</a></li>
+          </ul>
         </div>
       </div>
       </div>
@@ -189,18 +183,11 @@
   <footer class="site-footer">
     <p>© 2026 Danylo Mikhnievych</p>
     <p class="footer-credit">Icons: Solar by 480 Design, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="impressum.html" data-i18n="foot_imprint">Imprint</a>
-      <a href="datenschutz.html" data-i18n="foot_privacy">Privacy</a>
-      <a href="https://linkedin.com/in/danylo-mikhnievych" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="mailto:d.mikhnievych@gmail.com">E-mail</a>
-    </nav>
   </footer>
 
-  <script src="js/i18n.js?v=202612011945"></script>
-  <script src="js/reveal.js?v=202612011945"></script>
-  <script src="js/nav.js?v=202612011945"></script>
-  <script src="js/contact-form.js?v=202612011945"></script>
-  <script type="module" src="js/hero3d.js?v=202612011945"></script>
+  <script src="js/i18n.js?v=202612012115"></script>
+  <script src="js/reveal.js?v=202612012115"></script>
+  <script src="js/nav.js?v=202612012115"></script>
+  <script type="module" src="js/hero3d.js?v=202612012115"></script>
 </body>
 </html>

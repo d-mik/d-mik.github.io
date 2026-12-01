@@ -47,7 +47,7 @@
   --hh: 64px;
   --fh: 80px;
   --pad-x: var(--pad);
-  --maxw: 1360px;
+  --maxw: 1200px;
   --gap: clamp(32px, 5vw, 96px);
   color-scheme: light;
 }
@@ -160,8 +160,13 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
   align-items: center;
 }
 
+.hero-text { container-type: inline-size; }
+
+/* Two meaningful lines, never a stray word. The size follows the column: the longest
+   line (--chars characters, about 0.54em each in Dina Chaumont) always fits. */
+.hero h1 span { display: block; white-space: nowrap; }
 .hero h1 {
-  font-size: var(--fs-h1);
+  font-size: min(var(--fs-h1), calc(100cqi / (var(--chars, 14) * 0.54)));
   font-weight: 300;
   line-height: 1.02;
   letter-spacing: -0.02em;
@@ -169,6 +174,7 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 
 .lead {
+  text-wrap: balance;
   margin-top: clamp(16px, 2.4vw, 32px);
   max-width: 34ch;
   font-size: var(--fs-lead);
@@ -216,7 +222,7 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
   position: relative;
   width: fit-content;
   margin: 0 0 32px;
-  justify-self: center;
+  justify-self: start;
 }
 .portrait img {
   height: clamp(300px, 60dvh, 720px);
@@ -224,7 +230,7 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 }
 
 .about-side { display: flex; flex-direction: column; gap: clamp(20px, 3dvh, 36px); min-width: 0; }
-.about-text { max-width: 52ch; line-height: 1.5; }
+.about-text { max-width: 52ch; line-height: 1.5; text-wrap: pretty; }
 .about-block h3 { margin-bottom: 8px; font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-text); line-height: 1.3; }
 
 .tool-grid {
@@ -366,81 +372,23 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
 .contact-link:hover, .contact-plain:hover { text-decoration: underline; text-underline-offset: 4px; }
 .contact-link::after, .contact-plain::after { content: ""; position: absolute; inset: -11px 0; }
 
-/* Contact form: one field and a send button in a single pill */
-.lead-form { position: relative; display: grid; gap: 10px; max-width: 520px; }
-.lead-label { font-size: var(--fs-small); line-height: 1.45; color: var(--muted-foreground); }
-
-.lead-field {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface);
-  transition: border-color 280ms ease, box-shadow 280ms ease;
-}
-.lead-field:focus-within { border-color: var(--foreground); box-shadow: 0 0 0 3px hsl(0 72% 47% / 0.16); }
-
-.lead-field input {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  height: 46px;
-  padding: 0 16px;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  color: var(--foreground);
-}
-.lead-field input:focus-visible { outline: none; }
-.lead-field input::placeholder { color: var(--muted-foreground); }
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 1.4em;
-  border: 0;
-  border-radius: 999px;
-  font: inherit;
-  font-weight: 500;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 280ms ease, transform 280ms ease;
-}
-.btn:active { transform: scale(0.98); }
-.btn--primary { background: var(--primary); color: #fff; }
-.btn--primary:hover { background: hsl(0 72% 40%); }
-.btn:disabled { opacity: 0.6; cursor: progress; }
-.send-ico { width: 18px; height: 18px; }
-
-.lead-status { min-height: 1.45em; font-size: var(--fs-small); line-height: 1.45; color: var(--muted-foreground); }
-.lead-form[data-state="error"] .lead-status { color: var(--primary); }
-.lead-form[data-state="error"] .lead-field { border-color: var(--primary); }
-.lead-form[data-state="sent"] .lead-status { color: var(--foreground); }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-
-/* Footer: one compact row -------------------------------------------------------- */
+/* Footer: copyright and icon credit, centred, nothing else */
 .site-footer {
   min-height: var(--fh);
   padding: 20px var(--pad);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 32px;
+  justify-content: center;
+  gap: 4px 24px;
   font-size: var(--fs-small);
   color: var(--muted-foreground);
+  text-align: center;
 }
-.footer-nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.footer-nav a { color: var(--foreground); text-decoration: none; }
-.footer-nav a:hover { color: var(--primary); }
+.link-list { display: grid; gap: 16px; }
 
 /* Below 900px: one centred column ------------------------------------------------ */
-@media (max-width: 899px) {
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
   :root { --hh: 56px; }
 
   .hero-body, .about-intro, .contact-grid { grid-template-columns: minmax(0, 1fr); }
@@ -448,15 +396,13 @@ section[tabindex="-1"]:focus, main[tabindex="-1"]:focus { outline: none; }
   .hero-body { text-align: center; }
   .lead { margin-inline: auto; }
   .service-list { justify-content: center; }
-  .hero-3d { height: clamp(220px, 30dvh, 440px); }
+  .hero-3d { height: clamp(220px, 34dvh, 640px); }
 
   .about .wrap > h2 { text-align: center; }
   .portrait img { height: clamp(260px, 46dvh, 460px); }
   .about-side { align-items: stretch; }
   .tool-grid { margin-inline: auto; }
 
-  .site-footer { justify-content: center; text-align: center; }
-  .footer-nav { justify-content: center; }
 }
 
 @media (max-width: 599px) {
