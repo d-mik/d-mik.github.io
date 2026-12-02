@@ -4,4 +4,5 @@ exclude:
   - tools
   - HANDOFF.md
   - README.md
+  - REDESIGN-PLAN.md
   - node_modules
