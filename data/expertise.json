@@ -1,0 +1,128 @@
+{
+  "items": [
+    {
+      "id": "brand-graphic",
+      "name": {
+        "en": "Brand & Graphic Design",
+        "de": "Marken- & Grafikdesign"
+      },
+      "note": {
+        "en": "Branding, graphic design",
+        "de": "Branding, Grafikdesign"
+      }
+    },
+    {
+      "id": "marketing-comm",
+      "confirm": true,
+      "name": {
+        "en": "Marketing & Communication",
+        "de": "Marketing & Kommunikation"
+      },
+      "note": {
+        "en": "Brand communication, visual marketing",
+        "de": "Markenkommunikation, visuelles Marketing"
+      }
+    },
+    {
+      "id": "retail-pos",
+      "name": {
+        "en": "Retail & POS",
+        "de": "Retail Design & POS-Gestaltung"
+      },
+      "note": {
+        "en": "Retail environments, POS concepts and implementation",
+        "de": "Retail-Umgebungen, POS-Konzepte und Umsetzung"
+      }
+    },
+    {
+      "id": "spatial-exhibition",
+      "name": {
+        "en": "Spatial & Exhibition Design",
+        "de": "Messe- und Ausstellungsdesign"
+      },
+      "note": {
+        "en": "Trade fair design, exhibition booths",
+        "de": "Messedesign, Messestände"
+      }
+    },
+    {
+      "id": "packaging-print",
+      "name": {
+        "en": "Packaging & Print Production",
+        "de": "Verpackung & Druckproduktion"
+      },
+      "note": {
+        "en": "Packaging, signage, print specifications, handover to fabricators",
+        "de": "Verpackung, Werbetechnik, Druckvorstufe, Produktionsdaten, Übergabe an Hersteller"
+      }
+    },
+    {
+      "id": "digital",
+      "confirm": true,
+      "name": {
+        "en": "Digital Design",
+        "de": "Digitales Design"
+      },
+      "note": {
+        "en": "UI kits, digital layouts",
+        "de": "UI-Kits, digitale Layouts"
+      }
+    },
+    {
+      "id": "3d",
+      "name": {
+        "en": "3D Visualization",
+        "de": "3D-Visualisierung"
+      },
+      "note": {
+        "en": "Blender, renders, flythrough video",
+        "de": "Blender, Renderings, Kameraflug-Video"
+      }
+    },
+    {
+      "id": "motion",
+      "name": {
+        "en": "Motion Design",
+        "de": "Motion Design"
+      },
+      "note": {
+        "en": "After Effects, 3D animation",
+        "de": "After Effects, 3D-Animation"
+      }
+    },
+    {
+      "id": "creative-direction",
+      "confirm": true,
+      "name": {
+        "en": "Creative Direction",
+        "de": "Creative Direction"
+      },
+      "note": {
+        "en": "From the first idea to the production file",
+        "de": "Von der ersten Idee bis zur Produktionsdatei"
+      }
+    },
+    {
+      "id": "ai",
+      "name": {
+        "en": "AI-Assisted Creative Production",
+        "de": "KI-gestützte Kreativproduktion"
+      },
+      "note": {
+        "en": "AI visuals, ComfyUI, generative workflows",
+        "de": "KI-Visuals, ComfyUI, generative Workflows"
+      }
+    },
+    {
+      "id": "automation",
+      "name": {
+        "en": "Workflow Automation",
+        "de": "Workflow-Automatisierung"
+      },
+      "note": {
+        "en": "Automating production workflows, n8n",
+        "de": "Automatisierung von Produktionsabläufen, n8n"
+      }
+    }
+  ]
+}

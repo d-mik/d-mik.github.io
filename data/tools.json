@@ -1,0 +1,60 @@
+{
+  "groups": [
+    {
+      "id": "design",
+      "label": {
+        "en": "Design & Graphics",
+        "de": "Design & Grafik"
+      },
+      "items": [
+        "Illustrator",
+        "Photoshop",
+        "InDesign",
+        "Affinity",
+        "Figma",
+        "Creative Cloud"
+      ]
+    },
+    {
+      "id": "3d-motion",
+      "label": {
+        "en": "3D & Motion",
+        "de": "3D & Motion"
+      },
+      "items": [
+        "Blender",
+        "After Effects",
+        "Media Encoder",
+        "HyperFrames"
+      ]
+    },
+    {
+      "id": "ai",
+      "label": {
+        "en": "AI & Creative Tools",
+        "de": "KI & Kreativtools"
+      },
+      "items": [
+        "ComfyUI",
+        "Claude",
+        "ChatGPT",
+        "Gemini",
+        "LM Studio",
+        "Hermes"
+      ]
+    },
+    {
+      "id": "automation",
+      "label": {
+        "en": "Automation & Development",
+        "de": "Automatisierung & Entwicklung"
+      },
+      "items": [
+        "n8n",
+        "VS Code",
+        "Xcode",
+        "Figxit"
+      ]
+    }
+  ]
+}

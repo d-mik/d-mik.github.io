@@ -44,7 +44,7 @@ if (host && renderer) {
   if (src) {
     const loader = new GLTFLoader();
     const draco = new DRACOLoader();
-    draco.setDecoderPath("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/");
+    draco.setDecoderPath("vendor/three/examples/jsm/libs/draco/gltf/");
     loader.setDRACOLoader(draco);
     loader.load(src, gltf => {
       const m = gltf.scene, box = new THREE.Box3().setFromObject(m), c = box.getCenter(new THREE.Vector3());

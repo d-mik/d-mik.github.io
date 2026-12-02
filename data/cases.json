@@ -1,0 +1,68 @@
+{
+  "placeholder": {
+    "en": "Content follows.",
+    "de": "Inhalt folgt."
+  },
+  "cases": [
+    {
+      "id": "trade-fair",
+      "no": "01",
+      "title": {
+        "en": "Trade fair booth design",
+        "de": "Messestand-Design"
+      },
+      "client": null,
+      "category": {
+        "en": "Exhibitions & Events",
+        "de": "Messen & Events"
+      },
+      "challenge": null,
+      "role": null,
+      "approach": null,
+      "execution": {
+        "en": "3D model, renders, flythrough video, ISO production drawings and print-ready graphics.",
+        "de": "3D-Modell, Renderings, Kameraflug-Video, ISO-Fertigungszeichnungen und druckfertige Grafiken."
+      },
+      "images": []
+    },
+    {
+      "id": "3d-animation",
+      "no": "02",
+      "title": {
+        "en": "3D product animation",
+        "de": "3D-Produktanimation"
+      },
+      "client": null,
+      "category": {
+        "en": "3D & Motion",
+        "de": "3D & Motion"
+      },
+      "challenge": null,
+      "role": null,
+      "approach": null,
+      "execution": {
+        "en": "Animated 3D product visualization.",
+        "de": "Animierte 3D-Produktvisualisierung."
+      },
+      "images": []
+    },
+    {
+      "id": "retail-pos",
+      "no": "03",
+      "title": {
+        "en": "Retail & POS project",
+        "de": "Retail- & POS-Projekt"
+      },
+      "client": null,
+      "category": {
+        "en": "Print & POS",
+        "de": "Print & POS"
+      },
+      "challenge": null,
+      "role": null,
+      "approach": null,
+      "execution": null,
+      "images": []
+    }
+  ]
+}
