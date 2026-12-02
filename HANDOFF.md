@@ -16,6 +16,11 @@ Old repo dangerArrow/dangerArrow only redirects here. Work only in this repo.
 - Empty folder = coloured placeholder tiles. Drag with finger or mouse; vertical scroll still works on touch.
 - Checks: `tools/audit.js` (layout rules, run with a local `python3 -m http.server 8123`).
 
+## Portfolio folders
+- `js/folders.js` + the Folders block in `css/style.css`: a 3D scene per project (328 x 276 unit scaled to the column with `--k`), frosted fluted-glass pocket, cards at different depths. Reference: the owner's own web component (white look kept as the first folder; ink, red, sand follow the site).
+- Click folder = forward (page steps back, `inert` on the rest); click card = drawn out above the folder; click outside = picture back, again = folder back; Esc, arrows, dots work. No full-screen viewer.
+- Projects come from `assets/projects/<folder>/` (Jekyll-generated `list.txt`); demo folders until then.
+
 ## Files
 index.html, css/style.css, js/i18n.js (all EN/DE texts), js/hero3d.js, js/nav.js (menu scroll, reload to top, no #hash), js/reveal.js (scan + current menu item), js/contact-form.js, fonts/ (Dina Chaumont Display OTF), assets/.
 CSS/JS links carry `?v=YYYYMMDDHHMM`: bump it in index.html on every change (cache).

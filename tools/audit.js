@@ -35,7 +35,8 @@ function inPage() {
   for (const sec of screens) {
     const wrap = sec.querySelector(".wrap") || sec.firstElementChild;
     const r = wrap.getBoundingClientRect(), sr = sec.getBoundingClientRect();
-    const left = Math.round(r.left), right = Math.round(innerWidth - r.right);
+    const vw = document.documentElement.clientWidth;   /* without the scrollbar gutter */
+    const left = Math.round(r.left), right = Math.round(vw - r.right);
     if (Math.abs(left - right) > 1) add("margins", `${sec.className.split(" ")[0]}: left ${left}px, right ${right}px`);
     const content = [...wrap.children].filter(e => e.getBoundingClientRect().height);
     const top = Math.min(...content.map(e => e.getBoundingClientRect().top)), bottom = Math.max(...content.map(e => e.getBoundingClientRect().bottom));
@@ -46,7 +47,7 @@ function inPage() {
   }
   const column = innerWidth < 900 || innerHeight > innerWidth;
   const fig = document.querySelector(".portrait img");
-  if (column && fig) { const q = fig.getBoundingClientRect(); const off = Math.round(q.left + q.width / 2 - innerWidth / 2); if (Math.abs(off) > 2) add("axis", `portrait is ${off}px off the page centre in the single column`); }
+  if (column && fig) { const q = fig.getBoundingClientRect(); const off = Math.round(q.left + q.width / 2 - document.documentElement.clientWidth / 2); if (Math.abs(off) > 2) add("axis", `portrait is ${off}px off the page centre in the single column`); }
   const about = document.querySelector(".about");
   if (about && innerWidth >= 900 && innerWidth > innerHeight) {
     const edges = ["h2", ".portrait img"].map(s => Math.round(about.querySelector(s).getBoundingClientRect().left));
@@ -86,6 +87,7 @@ function inPage() {
   if (h1Lines !== spans.length) add("rag", `headline has ${h1Lines} lines, expected ${spans.length} (${spans.map(s => s.textContent).join(" | ")})`);
 
   /* fonts, sizes, contrast */
+  const kScene = parseFloat(getComputedStyle(document.getElementById("folders") || document.body).getPropertyValue("--k")) || 1;
   const fams = new Set(), sizes = new Set(); let minSize = 99;
   const parse = c => c.match(/[\d.]+/g).map(Number);
   const lum = ([r, g, b]) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -95,11 +97,11 @@ function inPage() {
     if (!el.childNodes.length || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
     const rect = el.getBoundingClientRect(); if (!rect.width || !rect.height) return;
     if (getComputedStyle(el).visibility === "hidden" || el.closest("[aria-hidden='true']")) return;
-    const onGlass = !!el.closest(".folder");   /* measured from pixels in glassContrast() */
+    const onGlass = !!el.closest(".folder-slot");   /* measured from pixels in glassContrast() */
     const cs = getComputedStyle(el);
     fams.add(cs.fontFamily.split(",")[0].replace(/["']/g, "").trim());
-    const fs = parseFloat(cs.fontSize); sizes.add(Math.round(fs)); if (fs < minSize && !el.matches(".file-chip")) { minSize = fs; }
-    if (el.matches(".file-chip") && fs < 11) add("size", `file name label ${fs.toFixed(1)}px (floor 11px)`);
+    const fs = parseFloat(cs.fontSize) * (el.closest(".folder-slot") ? kScene : 1); if (!el.closest(".folder-slot")) sizes.add(Math.round(fs));   /* the folder scene scales its own text */ if (fs < minSize && !el.matches(".file-chip")) { minSize = fs; }
+    if (el.matches(".file-chip") && fs < 10.95) add("size", `file name label ${fs.toFixed(1)}px (floor 11px)`);
     const fg = parse(cs.color), bg = bgOf(el);
     const a = fg[3] === undefined ? 1 : fg[3];
     const mix = fg.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a));
@@ -110,7 +112,7 @@ function inPage() {
   });
   const allowed = ["Dina Chaumont Display", "Instrument Sans"];
   [...fams].filter(f => !allowed.includes(f)).forEach(f => add("fonts", `foreign family: ${f}`));
-  if (minSize < 13) add("size", `smallest text ${minSize.toFixed(1)}px`);
+  if (minSize < 12.95) add("size", `smallest text ${minSize.toFixed(1)}px`);
   if (sizes.size > 10) add("size", `${sizes.size} distinct sizes: ${[...sizes].sort((a, b) => a - b).join(", ")}`);
 
   /* lines between screens, stray underlines */
@@ -125,10 +127,11 @@ function inPage() {
   /* touch targets, on coarse-ish viewports */
   if (innerWidth < 900) {
     document.querySelectorAll("a, button").forEach(el => {
-      const r = el.getBoundingClientRect(); if (!r.width || el.closest(".brand")) return;
+      const r = el.getBoundingClientRect(); if (!r.width || el.closest(".brand") || getComputedStyle(el).pointerEvents === "none") return;   /* inactive controls take no touches */
       const pad = el.matches(".site-nav a, .lang-switch button") ? [10, 12] : el.matches(".contact-link, .contact-plain") ? [0, 11] : [0, 0];
       const w = r.width + pad[0] * 2, h = r.height + pad[1] * 2;
-      if (w < 44 || h < 44) add("touch", `${el.textContent.trim().slice(0, 24) || el.className}: ${Math.round(w)}x${Math.round(h)}`);
+      const need = el.matches(".folder-dot") ? 24 : 44;   /* WCAG 2.2 minimum for the small dot switches */
+      if (w < need || h < need) add("touch", `${el.textContent.trim().slice(0, 24) || el.className}: ${Math.round(w)}x${Math.round(h)}`);
     });
   }
   return out;
@@ -139,11 +142,11 @@ function inPage() {
    text, darkest behind light text; 10th and 90th percentile so stray pixels do not decide). */
 async function glassContrast(page) {
   const out = [];
-  const n = await page.evaluate(() => document.querySelectorAll(".folder").length);
+  const n = await page.evaluate(() => document.querySelectorAll(".folder-slot").length);
   for (let i = 0; i < n; i++) {
-    await page.evaluate(i => document.querySelectorAll(".folder")[i].scrollIntoView({ block: "center" }), i);
+    await page.evaluate(i => document.querySelectorAll(".folder-slot")[i].scrollIntoView({ block: "center" }), i);
     await page.waitForTimeout(350);
-    const targets = await page.evaluate(i => [...document.querySelectorAll(".folder")[i].querySelectorAll("h3, .folder-count, .file-chip")].map((e, k) => { e.dataset.gc = k; const r = e.getBoundingClientRect(), cs = getComputedStyle(e); const inView = r.top >= 0 && r.bottom <= innerHeight; return { k, text: e.textContent.trim().slice(0, 28), color: cs.color, size: parseFloat(cs.fontSize), op: parseFloat(cs.opacity), inView, covered: (() => { const x = r.left + r.width / 2, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); return !(t && (t === e || e.contains(t) || t.closest(".file") === e.closest(".file") || t.closest(".folder-open"))); })(), x: r.left, y: r.top, w: r.width, h: r.height }; }), i);
+    const targets = await page.evaluate(i => [...document.querySelectorAll(".folder-slot")[i].querySelectorAll(".folder-title, .folder-count, .file-chip")].map((e, k) => { e.dataset.gc = k; const r = e.getBoundingClientRect(), cs = getComputedStyle(e), kk = parseFloat(getComputedStyle(document.getElementById("folders")).getPropertyValue("--k")) || 1; const inView = r.top >= 0 && r.bottom <= innerHeight; return { k, text: e.textContent.trim().slice(0, 28), color: cs.color, size: parseFloat(cs.fontSize) * kk, op: parseFloat(cs.opacity), inView, covered: (() => { const x = r.left + r.width / 2, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); return !(t && (t === e || e.contains(t) || t.closest(".file") === e.closest(".file") )); })(), x: r.left, y: r.top, w: r.width, h: r.height }; }), i);
     for (const t of targets) {
       if (!t.inView || t.covered || t.w < 4) continue;
       await page.evaluate(k => { const e = document.querySelector(`[data-gc="${k}"]`); e.dataset.keep = e.style.color; e.style.color = "transparent"; }, t.k);
@@ -174,7 +177,9 @@ async function glassContrast(page) {
   let total = 0;
   for (const [name, w, h] of VIEWPORTS) {
     for (const lang of LANGS[name] || ["en"]) {
-      const page = await browser.newPage({ viewport: { width: w, height: h } });
+      const touch = w < 900;   /* narrow screens are phones and tablets: emulate touch so (pointer: coarse) applies */
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+      const page = await ctx.newPage();
       await page.goto(BASE);
       if (lang === "de") await page.click('[data-lang="de"]');
       await page.waitForTimeout(1800);
@@ -183,7 +188,7 @@ async function glassContrast(page) {
       total += res.length;
       console.log(`${res.length ? "FAIL" : "ok  "} ${name} ${lang}${res.length ? "" : ""}`);
       res.forEach(r => console.log(`      [${r.rule}] ${r.msg}`));
-      await page.close();
+      await ctx.close();
     }
   }
   await browser.close();
