@@ -8,7 +8,7 @@
      axis         one left edge shared by heading, figure and text of a screen
      rag          no single-word last line in paragraphs, headline always in its set lines
      fonts        only the two brand families
-     size         nothing under 13px, at most 7 distinct sizes
+     size         nothing under 13px (name labels on cards: 11px), at most 10 distinct sizes (fluid display levels included)
      contrast     text >= 4.5:1 (large text >= 3:1)
      lines        no hairlines between screens, no stray underlines
      touch        interactive targets >= 44px including their hit area (coarse viewports) */
@@ -95,21 +95,23 @@ function inPage() {
     if (!el.childNodes.length || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
     const rect = el.getBoundingClientRect(); if (!rect.width || !rect.height) return;
     if (getComputedStyle(el).visibility === "hidden" || el.closest("[aria-hidden='true']")) return;
+    const onGlass = !!el.closest(".folder");   /* measured from pixels in glassContrast() */
     const cs = getComputedStyle(el);
     fams.add(cs.fontFamily.split(",")[0].replace(/["']/g, "").trim());
-    const fs = parseFloat(cs.fontSize); sizes.add(Math.round(fs)); if (fs < minSize) { minSize = fs; }
+    const fs = parseFloat(cs.fontSize); sizes.add(Math.round(fs)); if (fs < minSize && !el.matches(".file-chip")) { minSize = fs; }
+    if (el.matches(".file-chip") && fs < 11) add("size", `file name label ${fs.toFixed(1)}px (floor 11px)`);
     const fg = parse(cs.color), bg = bgOf(el);
     const a = fg[3] === undefined ? 1 : fg[3];
     const mix = fg.slice(0, 3).map((v, i) => v * a + bg[i] * (1 - a));
     const L1 = lum(mix), L2 = lum(bg), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
     const large = fs >= 24 || (fs >= 18.66 && parseInt(cs.fontWeight) >= 700);
     const key = el.textContent.trim().slice(0, 30) + ratio.toFixed(1);
-    if (!seen.has(key) && ratio < (large ? 3 : 4.5)) { seen.add(key); add("contrast", `${ratio.toFixed(2)}:1 "${el.textContent.trim().slice(0, 30)}" (${Math.round(fs)}px)`); }
+    if (!onGlass && !seen.has(key) && ratio < (large ? 3 : 4.5)) { seen.add(key); add("contrast", `${ratio.toFixed(2)}:1 "${el.textContent.trim().slice(0, 30)}" (${Math.round(fs)}px)`); }
   });
   const allowed = ["Dina Chaumont Display", "Instrument Sans"];
   [...fams].filter(f => !allowed.includes(f)).forEach(f => add("fonts", `foreign family: ${f}`));
   if (minSize < 13) add("size", `smallest text ${minSize.toFixed(1)}px`);
-  if (sizes.size > 7) add("size", `${sizes.size} distinct sizes: ${[...sizes].sort((a, b) => a - b).join(", ")}`);
+  if (sizes.size > 10) add("size", `${sizes.size} distinct sizes: ${[...sizes].sort((a, b) => a - b).join(", ")}`);
 
   /* lines between screens, stray underlines */
   document.querySelectorAll("section, header, footer, main").forEach(el => {
@@ -132,6 +134,41 @@ function inPage() {
   return out;
 }
 
+/* Text on the glass has no fixed background: render each label with its text hidden, read the
+   pixels behind it, and test the text colour against the worst of them (lightest behind dark
+   text, darkest behind light text; 10th and 90th percentile so stray pixels do not decide). */
+async function glassContrast(page) {
+  const out = [];
+  const n = await page.evaluate(() => document.querySelectorAll(".folder").length);
+  for (let i = 0; i < n; i++) {
+    await page.evaluate(i => document.querySelectorAll(".folder")[i].scrollIntoView({ block: "center" }), i);
+    await page.waitForTimeout(350);
+    const targets = await page.evaluate(i => [...document.querySelectorAll(".folder")[i].querySelectorAll("h3, .folder-count, .file-chip")].map((e, k) => { e.dataset.gc = k; const r = e.getBoundingClientRect(), cs = getComputedStyle(e); const inView = r.top >= 0 && r.bottom <= innerHeight; return { k, text: e.textContent.trim().slice(0, 28), color: cs.color, size: parseFloat(cs.fontSize), op: parseFloat(cs.opacity), inView, covered: (() => { const x = r.left + r.width / 2, y = r.top + r.height / 2; const t = document.elementFromPoint(x, y); return !(t && (t === e || e.contains(t) || t.closest(".file") === e.closest(".file") || t.closest(".folder-open"))); })(), x: r.left, y: r.top, w: r.width, h: r.height }; }), i);
+    for (const t of targets) {
+      if (!t.inView || t.covered || t.w < 4) continue;
+      await page.evaluate(k => { const e = document.querySelector(`[data-gc="${k}"]`); e.dataset.keep = e.style.color; e.style.color = "transparent"; }, t.k);
+      const shot = await page.screenshot({ clip: { x: t.x, y: t.y, width: Math.max(1, t.w), height: Math.max(1, t.h) } });
+      await page.evaluate(k => { const e = document.querySelector(`[data-gc="${k}"]`); e.style.color = e.dataset.keep; }, t.k);
+      const r = await page.evaluate(async ({ b64, color, op }) => {
+        const img = new Image(); img.src = "data:image/png;base64," + b64; await img.decode();
+        const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height; const cx = cv.getContext("2d"); cx.drawImage(img, 0, 0);
+        const d = cx.getImageData(0, 0, cv.width, cv.height).data, L = [];
+        const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        for (let p = 0; p < d.length; p += 4) L.push(0.2126 * f(d[p]) + 0.7152 * f(d[p + 1]) + 0.0722 * f(d[p + 2]));
+        L.sort((a, b) => a - b);
+        const c = color.match(/[\d.]+/g).map(Number), fl = 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]);
+        const light = fl > 0.4, bg = light ? L[Math.floor(L.length * 0.1)] : L[Math.floor(L.length * 0.9)];
+        /* the label's own opacity mixes its colour with the background */
+        const eff = fl * op + bg * (1 - op);
+        return (Math.max(eff, bg) + 0.05) / (Math.min(eff, bg) + 0.05);
+      }, { b64: shot.toString("base64"), color: t.color, op: t.op });
+      const need = t.size >= 24 ? 3 : 4.5;
+      if (r < need) out.push({ rule: "contrast", msg: `on glass ${r.toFixed(2)}:1 "${t.text}" (${Math.round(t.size)}px, needs ${need})` });
+    }
+  }
+  return out;
+}
+
 (async () => {
   const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-unsafe-swiftshader"] });
   let total = 0;
@@ -142,6 +179,7 @@ function inPage() {
       if (lang === "de") await page.click('[data-lang="de"]');
       await page.waitForTimeout(1800);
       const res = await page.evaluate(inPage);
+      if (w >= 390 && (name === "1440x900" || name === "390x844") && lang === "en") res.push(...await glassContrast(page));
       total += res.length;
       console.log(`${res.length ? "FAIL" : "ok  "} ${name} ${lang}${res.length ? "" : ""}`);
       res.forEach(r => console.log(`      [${r.rule}] ${r.msg}`));

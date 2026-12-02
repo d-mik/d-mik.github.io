@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <link rel="stylesheet" href="css/style.css?v=202612020130">
+  <link rel="stylesheet" href="css/style.css?v=202612020400">
 </head>
 <body>
   <a class="brand" href="#top">Danylo Mikhnievych</a>
@@ -156,45 +156,17 @@
       <div class="wrap">
       <div class="section-head">
         <h2 id="work-title" data-i18n="work_title">Portfolio</h2>
-        <p class="count" data-i18n="work_count">04 projects</p>
+        <p class="count"><span id="work-count">04</span> <span data-i18n="work_unit">projects</span></p>
       </div>
 
-      <div class="grid">
-        <article class="project">
-          <div class="ph" aria-hidden="true" style="--ratio: 16 / 9;" data-i18n="ph_16_9">Cover 16:9</div>
-          <div class="meta">
-            <h3 data-i18n="proj1_title">Trade fair booth design</h3>
-            <p class="tags"><span>Blender</span><span>Print</span></p>
-            <p data-i18n="proj1_desc">3D model, renders, flythrough video, ISO production drawings and print-ready graphics.</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="ph" aria-hidden="true" style="--ratio: 4 / 5;" data-i18n="ph_4_5">Cover 4:5</div>
-          <div class="meta">
-            <h3 data-i18n="proj2_title">3D product animation</h3>
-            <p class="tags"><span>Blender</span><span>Motion</span></p>
-            <p data-i18n="proj2_desc">Animated 3D product visualization.</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="ph" aria-hidden="true" style="--ratio: 16 / 10;" data-i18n="ph_16_10">Cover 16:10</div>
-          <div class="meta">
-            <h3 data-i18n="proj3_title">App UI kit</h3>
-            <p class="tags"><span>UI kit</span></p>
-            <p data-i18n="proj3_desc">UI kit for an app, a self-initiated project.</p>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="ph" aria-hidden="true" style="--ratio: 16 / 10;" data-i18n="ph_16_10">Cover 16:10</div>
-          <div class="meta">
-            <h3 data-i18n="proj4_title">Promo video</h3>
-            <p class="tags"><span>After Effects</span></p>
-            <p data-i18n="proj4_desc">Promo video, a self-initiated project.</p>
-          </div>
-        </article>
+      <!-- Folders are built by js/folders.js from the project folders in assets/projects/ (see its README);
+           until a project folder exists, four demo folders stand in. -->
+      <div class="folders" id="folders">
+        <noscript>
+          <ul>
+            <li>Trade fair booth design</li><li>3D product animation</li><li>App UI kit</li><li>Promo video</li>
+          </ul>
+        </noscript>
       </div>
       </div>
     </section>
@@ -230,10 +202,39 @@
     <p class="footer-credit">Icons: Solar by 480 Design, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
   </footer>
 
-  <script src="js/i18n.js?v=202612020130"></script>
-  <script src="js/reveal.js?v=202612020130"></script>
-  <script src="js/marquee.js?v=202612020130"></script>
-  <script src="js/nav.js?v=202612020130"></script>
-  <script type="module" src="js/hero3d.js?v=202612020130"></script>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="clip-back" clipPathUnits="objectBoundingBox"><path d="M0,0.08 Q0,0 0.05,0 L0.3,0 C0.36,0 0.37,0.09 0.43,0.09 L0.95,0.09 Q1,0.09 1,0.17 L1,0.95 Q1,1 0.95,1 L0.05,1 Q0,1 0,0.95 Z"/></clipPath>
+      <clipPath id="clip-front" clipPathUnits="objectBoundingBox"><path d="M0,0.16 Q0,0.04 0.04,0.04 L0.29,0.04 C0.35,0.04 0.37,0.14 0.43,0.14 L0.57,0.14 C0.63,0.14 0.65,0.04 0.71,0.04 L0.96,0.04 Q1,0.04 1,0.16 L1,0.88 Q1,1 0.96,1 L0.04,1 Q0,1 0,0.88 Z"/></clipPath>
+    </defs>
+  </svg>
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-head">
+      <div>
+        <h3 id="viewer-title"></h3>
+        <p class="viewer-meta" id="viewer-meta"></p>
+      </div>
+      <button type="button" class="viewer-btn viewer-close" id="viewer-close" data-i18n-aria="viewer_close" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="viewer-track" id="viewer-track" tabindex="0"></div>
+    <div class="viewer-foot">
+      <button type="button" class="viewer-btn" id="viewer-prev" data-i18n-aria="viewer_prev" aria-label="Previous">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="viewer-count" id="viewer-count" aria-live="polite"></span>
+      <button type="button" class="viewer-btn" id="viewer-next" data-i18n-aria="viewer_next" aria-label="Next">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <script src="js/i18n.js?v=202612020400"></script>
+  <script src="js/reveal.js?v=202612020400"></script>
+  <script src="js/folders.js?v=202612020400"></script>
+  <script src="js/marquee.js?v=202612020400"></script>
+  <script src="js/nav.js?v=202612020400"></script>
+  <script type="module" src="js/hero3d.js?v=202612020400"></script>
 </body>
 </html>
