@@ -5,4 +5,5 @@ exclude:
   - HANDOFF.md
   - README.md
   - REDESIGN-PLAN.md
+  - CONTENT.md
   - node_modules
