@@ -110,7 +110,7 @@
   .project { scroll-margin-top:62px; }
   .project-opening { display:block; padding-top:0; }
   .project-opening h2 { max-width:18ch; margin:11px 0; font-size:clamp(29px,8.25vw,48px); }
-  .project-opening .cover { width:min(100%, 43svh); }
+  .project-opening .cover { width:calc(100% + 2 * var(--edge)); margin-inline:calc(-1 * var(--edge)); }
   .brief > div { grid-template-columns:73px minmax(0,1fr); }
   .gallery .tile:nth-child(n) img,.gallery .tile .blank { height:min(43svh,calc(100vw - 32px)); object-position:center bottom; }
   .about-image { display:block; max-width:none; }
