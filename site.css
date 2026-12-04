@@ -452,3 +452,18 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
   .expertise-board { grid-template-columns: minmax(0,3fr) minmax(0,1fr); }
   .expertise-plate { order: 2; margin-right: calc(-1 * var(--edge)); padding-right: calc(16px + var(--edge)); }
 }
+
+/* Round E: shared film gap, text-only language switch, no overlay titles on small phones. */
+:root{--film-gap:10px}
+.film-run,.film-loop-copy{gap:var(--film-gap);padding-right:var(--film-gap)}
+@media (max-width:600px){
+  .hero .film{padding-top:var(--film-gap);padding-bottom:calc(var(--film-gap) - 1px)}
+  .hero .film :is(.film-run,.film-loop-copy) figure{margin:0}
+}
+.site-header .lang-switch button,.legal-header .lang-switch button{background:none;border:0;box-shadow:none;border-radius:0;color:#141414;font-weight:400;min-width:0;padding:13px 6px;text-transform:uppercase;cursor:pointer}
+.site-header .lang-switch button[aria-pressed=true],.legal-header .lang-switch button[aria-pressed=true]{background:none;color:#183bfa;font-weight:800}
+.site-header .lang-switch button:focus:not(:focus-visible){outline:0}
+.site-header .lang-switch button:focus-visible,.legal-header .lang-switch button:focus-visible{outline:2px solid #183bfa;outline-offset:0}
+@media (hover:hover){.lang-switch button:hover{text-decoration:underline;text-underline-offset:3px}}
+@media (hover:none){.lang-switch button:hover{text-decoration:none}}
+@media (max-width:480px){.gallery .tile>.archive-caption{display:none}}
