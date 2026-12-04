@@ -565,9 +565,13 @@ if (archive) {
       const categoryLabel = document.createElement('span');
       categoryLabel.className = 'archive-category';
       categoryLabel.textContent = flags ? ` / ${category}` : category;
-      if (flags) label.append(flags);
-      else label.className = 'archive-category-only';
-      label.append(categoryLabel);
+      const type = text(`archive-type:${item.source}`, '');
+      if (type) label.textContent = type;
+      else {
+        if (flags) label.append(flags);
+        else label.className = 'archive-category-only';
+        label.append(categoryLabel);
+      }
       tile.setAttribute('aria-label', [workTitle(item), flags, category].filter(Boolean).join(' — '));
       caption.append(title, label);
       tile.append(thumb, caption);

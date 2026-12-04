@@ -7,6 +7,44 @@
   const context = canvas.getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width: 600px)');
+  const desktop = matchMedia('(min-width: 851px)');
+  const header = document.querySelector('.site-header');
+  const artwork = hero.querySelector('.hero-image');
+  const art = hero.querySelector('.hero-art');
+  const heading = hero.querySelector('.manifest h1');
+  const rail = hero.querySelector('.rail');
+
+  function composeDesktop() {
+    if (!desktop.matches) {
+      hero.style.removeProperty('--hero-pin');
+      art.style.removeProperty('--art-fit');
+      art.style.removeProperty('--art-left');
+      return;
+    }
+    hero.style.setProperty('--hero-pin', `${header.getBoundingClientRect().height}px`);
+    const field = artwork.getBoundingClientRect();
+    const title = heading.getBoundingClientRect();
+    const panel = rail.getBoundingClientRect();
+    // Registered desktop frames: helmet x ≈ 416–893 of 1200.
+    // Reserve a small silhouette allowance; the ribbon may pass under the title.
+    const helmetLeft = .34;
+    const helmetCenter = .545;
+    const gap = Math.max(12, field.width * .009);
+    const rightEdge = panel.left - 1;
+    const available = rightEdge - title.right - gap;
+    art.style.setProperty('--art-fit', `${Math.max(1, available / (1 - helmetLeft))}px`);
+    const width = art.getBoundingClientRect().width;
+    const idealLeft = field.left + field.width / 2 - helmetCenter * width;
+    const clearLeft = title.right + gap - helmetLeft * width;
+    const left = Math.min(rightEdge - width, Math.max(field.left, idealLeft, clearLeft));
+    art.style.setProperty('--art-left', `${left - field.left}px`);
+  }
+
+  const composition = new ResizeObserver(composeDesktop);
+  for (const element of [header, artwork, heading, rail]) composition.observe(element);
+  desktop.addEventListener('change', composeDesktop);
+  composeDesktop();
+
   const connection = navigator.connection;
   const allowed = () => context && typeof createImageBitmap === 'function' &&
     !reduced.matches && !connection?.saveData && !/^(?:slow-2g|2g|3g)$/.test(connection?.effectiveType);
@@ -124,8 +162,10 @@
     render(run);
   }
 
+  let loaded = document.readyState === 'complete';
+  if (!loaded) addEventListener('load', () => { loaded = true; schedule(); }, {once: true});
   function schedule() {
-    if (!raf) raf = requestAnimationFrame(update);
+    if (loaded && !raf) raf = requestAnimationFrame(update);
   }
 
   addEventListener('scroll', () => {
