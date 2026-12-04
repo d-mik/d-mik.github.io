@@ -329,6 +329,41 @@ h1,h2,h3,header .name,.tile b,.contact-rows strong{font-family:var(--display)}
 .legal h1{font:800 clamp(48px,9vw,100px)/1 'Cabinet Grotesk',sans-serif;letter-spacing:-.045em;margin:0 0 .5em}
 .legal h2{border-top:1px solid currentColor;padding-top:.7em;margin-top:1.6em}
 .legal p{overflow-wrap:anywhere}.legal-footer{border-top:1px solid currentColor}.legal-footer nav{display:flex;gap:1em;flex-wrap:wrap}
+
+/* Hero ribbon: preserve the entire source rectangle on desktop. */
+#top { --hero-pin:70px; }
+.hero-stage { isolation:isolate; }
+.hero-stage > .meta { padding-inline:var(--edge); }
+#top.has-hero-sequence .hero-stage { position:sticky; top:var(--hero-pin); }
+#top.has-hero-sequence::after { content:""; display:block; height:200svh; }
+.hero-stage .hero-image {
+  --art-width:min(50vw,81.94svh,1014px);
+  height:calc(var(--art-width) * .72);
+  min-width:0;
+}
+.hero-art { position:absolute; bottom:0; right:calc(-1 * min(10vw,170px)); width:var(--art-width); aspect-ratio:25/18; pointer-events:none; }
+.hero-art canvas, .hero-art picture { position:absolute; inset:0; width:100%; height:100%; }
+.hero-stage .hero-art img { width:100%; height:100%; max-height:none; object-fit:contain; }
+.hero-art:has(canvas:not([hidden])) picture { opacity:0; }
+.hero-stage .rail, .hero-stage .intro { position:relative; }
+
+@media (min-width:851px) {
+  .hero-art { width:calc(var(--art-width) * .94); right:calc(-1 * min(12vw,200px)); }
+}
+@media (max-width:850px) {
+  #top { --hero-pin:60px; }
+  .hero-stage .hero-image { --art-width:min(50vw,625px); }
+  .hero-art { right:0; }
+}
+@media (max-width:600px) {
+  .hero-stage .hero-image { --art-width:clamp(380px,113vw,590px); overflow:clip; }
+  /* Frame 1 helmet silhouette (without the ribbon): x≈208–445 of 600. */
+  .hero-art { left:50vw; right:auto; transform:translateX(-54.42%); }
+}
+@media (prefers-reduced-motion:reduce) {
+  #top.has-hero-sequence .hero-stage { position:static; }
+  #top.has-hero-sequence::after { display:none; }
+}
 html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 .film :is(.film-run,.film-loop-copy)>figure{position:relative}
 .film.is-conserving video{cursor:pointer}

@@ -1,0 +1,145 @@
+/* Scroll scrubs rendered artwork; the astronaut and frame registration stay fixed. */
+(() => {
+  const hero = document.querySelector('#top');
+  const stage = hero.querySelector('.hero-stage');
+  const poster = hero.querySelector('.hero-art img');
+  const canvas = hero.querySelector('.hero-art canvas');
+  const context = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 600px)');
+  const connection = navigator.connection;
+  const allowed = () => context && typeof createImageBitmap === 'function' &&
+    !reduced.matches && !connection?.saveData && !/^(?:slow-2g|2g|3g)$/.test(connection?.effectiveType);
+  const last = 97;
+  const keyframes = Array.from({length: 24}, (_, i) => 5 + i * 4);
+  const indices = Array.from({length: last - 1}, (_, i) => i + 2);
+  // Phones warm a small, distributed seed after paint, then fill on first scroll.
+  // Even a long pause at the top won't download the full mobile sequence.
+  const seed = [13, 25, 37, 49, 61, 73, 85, 97];
+  let sequence, painted = false, activated = false, raf = 0;
+
+  function configure() {
+    const width = mobile.matches ? 600 : 1200;
+    if (allowed() && sequence?.width === width) return;
+    if (sequence) {
+      sequence.controller.abort();
+      for (const bitmap of sequence.frames.values()) bitmap.close();
+    }
+    sequence = allowed() ? {width, controller: new AbortController(), frames: new Map(),
+      pending: new Set(), target: 1, shown: 1, inFlight: 0} : null;
+    canvas.hidden = true;
+    hero.dataset.heroFrame = '1';
+    hero.classList.toggle('has-hero-sequence', Boolean(sequence));
+    schedule();
+  }
+
+  async function loadFrame(run, frame) {
+    const signal = run.controller.signal;
+    const started = performance.now();
+    try {
+      const response = await fetch(`assets/hero-seq/${run.width}/astro_${String(frame).padStart(4, '0')}.webp`,
+        {signal, priority: 'low'});
+      if (!response.ok) return;
+      const bitmap = await createImageBitmap(await response.blob());
+      if (signal.aborted) bitmap.close();
+      else {
+        run.frames.set(frame, bitmap);
+        const elapsed = performance.now() - started;
+        run.loadMs = run.loadMs === undefined ? elapsed : .75 * run.loadMs + .25 * elapsed;
+      }
+    } catch { /* Leave the nearest decoded image in place if offline. */ }
+    finally {
+      run.inFlight--;
+      if (sequence === run) schedule();
+    }
+  }
+
+  function pump(run) {
+    const isMobile = run.width === 600;
+    if (!run.started) {
+      run.started = new Set(isMobile ? seed : keyframes);
+      run.pending = new Set(run.started);
+    }
+    if (!run.filling && (isMobile ? activated : !run.pending.size)) {
+      run.filling = true;
+      for (const frame of indices) if (!run.started.has(frame)) run.pending.add(frame);
+    }
+    while (run.pending.size && run.inFlight < (isMobile ? 4 : 8)) {
+      // On a slow link, request where the scroll will be when the frame arrives.
+      // When the user stops, the current exact frame takes priority again.
+      const lead = isMobile && activated && performance.now() - run.lastMotion < 125
+        ? (run.velocity || 0) * Math.min(1400, run.loadMs ?? 250) : 0;
+      const priority = Math.max(1, Math.min(last, run.target + lead));
+      let next;
+      for (const frame of run.pending) {
+        if (next === undefined || Math.abs(frame - priority) < Math.abs(next - priority)) next = frame;
+      }
+      run.pending.delete(next);
+      run.inFlight++;
+      loadFrame(run, next);
+      // Let the final coarse requests complete in parallel with the detail pass.
+      if (!isMobile && !run.pending.size && !run.filling) schedule();
+    }
+  }
+
+  function render(run) {
+    let next = 1;
+    for (const n of run.frames.keys()) {
+      const distance = Math.abs(n - run.target);
+      if (distance < Math.abs(next - run.target) || (distance === Math.abs(next - run.target) && n === run.shown)) next = n;
+    }
+    if (next === run.shown) return;
+    if (next === 1) canvas.hidden = true;
+    else {
+      const bitmap = run.frames.get(next);
+      if (canvas.width !== bitmap.width) canvas.width = bitmap.width;
+      if (canvas.height !== bitmap.height) canvas.height = bitmap.height;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(bitmap, 0, 0);
+      canvas.hidden = false;
+    }
+    run.shown = next;
+    hero.dataset.heroFrame = String(next);
+  }
+
+  function update(now) {
+    raf = 0;
+    const run = sequence;
+    if (!run || !painted) return;
+    const bounds = hero.getBoundingClientRect();
+    const distance = hero.offsetHeight - stage.offsetHeight;
+    const traveled = Math.max(0, stage.getBoundingClientRect().top - bounds.top);
+    const position = 1 + (last - 1) * Math.min(1, traveled / Math.max(1, distance));
+    if (position !== run.position) {
+      const dt = now - run.lastMotion;
+      if (dt > 0 && dt < 125) {
+        const velocity = (position - run.position) / dt;
+        run.velocity = .25 * (run.velocity || 0) + .75 * velocity;
+      } else run.velocity = 0;
+      run.position = position;
+      run.lastMotion = now;
+    }
+    run.target = Math.round(position);
+    if (run.started || bounds.bottom > 0) pump(run);
+    render(run);
+  }
+
+  function schedule() {
+    if (!raf) raf = requestAnimationFrame(update);
+  }
+
+  addEventListener('scroll', () => {
+    if (scrollY > 0 && hero.getBoundingClientRect().bottom > 0) activated = true;
+    schedule();
+  }, {passive: true});
+  addEventListener('resize', schedule, {passive: true});
+  reduced.addEventListener('change', configure);
+  mobile.addEventListener('change', configure);
+  connection?.addEventListener('change', configure);
+  configure();
+  poster.decode().catch(() => {}).then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
+    painted = true;
+    if (scrollY > 0 && hero.getBoundingClientRect().bottom > 0) activated = true;
+    schedule();
+  })));
+})();
