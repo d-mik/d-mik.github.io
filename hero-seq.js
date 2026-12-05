@@ -147,7 +147,17 @@
     const bounds = hero.getBoundingClientRect();
     const distance = hero.offsetHeight - stage.offsetHeight;
     const traveled = Math.max(0, stage.getBoundingClientRect().top - bounds.top);
-    const position = 1 + (last - 1) * Math.min(1, traveled / Math.max(1, distance));
+    const base = 1 + (last - 1) * Math.min(1, traveled / Math.max(1, distance));
+    if (!drag.active && drag.offset) {
+      // After a drag, ease back to the scroll-mapped frame while the page moves.
+      if (base !== drag.base) drag.easing = true;
+      if (drag.easing) {
+        drag.offset *= .88;
+        if (Math.abs(drag.offset) < .3) drag.offset = 0, drag.easing = false;
+      }
+    }
+    drag.base = base;
+    const position = Math.max(1, Math.min(last, base + drag.offset));
     if (position !== run.position) {
       const dt = now - run.lastMotion;
       if (dt > 0 && dt < 125) {
@@ -160,7 +170,45 @@
     run.target = Math.round(position);
     if (run.started || bounds.bottom > 0) pump(run);
     render(run);
+    if (drag.easing) schedule();
   }
+
+  // Drag-to-scrub: horizontal drag over the astronaut adds an offset (in frames)
+  // to the scroll-mapped frame. Vertical touch gestures stay with the browser (touch-action: pan-y).
+  const drag = {active: false, offset: 0, base: 1, easing: false};
+  let press;
+  art.addEventListener('dragstart', (event) => event.preventDefault());
+  art.addEventListener('pointerdown', (event) => {
+    if (!sequence || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    press = {id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType !== 'mouse',
+      start: drag.offset, moved: false};
+    drag.easing = false;
+    if (!press.touch) event.preventDefault();
+  });
+  art.addEventListener('pointermove', (event) => {
+    if (!press || event.pointerId !== press.id) return;
+    const dx = event.clientX - press.x, dy = event.clientY - press.y;
+    if (!press.moved) {
+      if (Math.hypot(dx, dy) < 4) return;
+      if (Math.abs(dy) > Math.abs(dx)) { press = undefined; return; }
+      press.moved = true;
+      drag.active = true;
+      activated = true;
+      art.classList.add('is-dragging');
+      try { art.setPointerCapture(event.pointerId); } catch { /* ignore */ }
+    }
+    const perFrame = Math.max(1, hero.clientWidth * .6 / (last - 1));
+    drag.offset = press.start - dx / perFrame;
+    schedule();
+  });
+  const release = (event) => {
+    if (!press || event.pointerId !== press.id) return;
+    press = undefined;
+    drag.active = false;
+    art.classList.remove('is-dragging');
+  };
+  art.addEventListener('pointerup', release);
+  art.addEventListener('pointercancel', release);
 
   let loaded = document.readyState === 'complete';
   if (!loaded) addEventListener('load', () => { loaded = true; schedule(); }, {once: true});

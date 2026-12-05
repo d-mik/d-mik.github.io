@@ -474,3 +474,10 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 @media(min-width:1051px){.project-opening{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.project-opening .cover{width:100%}}
 @media(min-width:1024px){.hero .film{--strip-h:calc(.8 * clamp(90px, min(11.25vw, 18svh), 380px) - 3.2px)}}
 @media(max-width:600px){.project-opening .cover{width:calc(100% + 2 * var(--edge));margin-inline:calc(-1 * var(--edge))}}
+
+/* Round H: drag to rotate the hero astronaut */
+@media (pointer:fine){.has-hero-sequence .hero-art{pointer-events:auto;cursor:grab}}
+.has-hero-sequence .hero-art{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.has-hero-sequence .hero-art.is-dragging{cursor:grabbing}
+.hero-art img,.hero-art canvas{-webkit-user-drag:none;user-select:none}
+@media (pointer:coarse){.has-hero-sequence .hero-art{pointer-events:auto}}
