@@ -86,7 +86,7 @@ if (film) {
   film.addEventListener('pointerdown', e => {
     if (!e.isPrimary || e.button !== 0) return;
     pointer = { id: e.pointerId, x: e.clientX, offset };
-    film.setPointerCapture(e.pointerId);
+    try { film.setPointerCapture(e.pointerId); } catch {}
     film.classList.add('is-dragging');
   });
   film.addEventListener('pointermove', e => {
@@ -107,12 +107,21 @@ if (film) {
     offset += e.key === 'ArrowLeft' ? -80 : 80;
     render();
   });
-  let colored = null;
-  film.addEventListener('click', e => {
-    const fig = e.target.closest && e.target.closest('figure');
-    if (colored) colored.classList.remove('is-color');
-    if (fig && fig !== colored && e.pointerType !== 'mouse') { fig.classList.add('is-color'); colored = fig; } else colored = null;
+  let colored = null, down = null;
+  const uncolor = () => { if (colored) colored.classList.remove('is-color'); colored = null; };
+  film.addEventListener('pointerdown', e => { down = e.pointerType === 'mouse' ? null : { id: e.pointerId, x: e.clientX, y: e.clientY }; });
+  film.addEventListener('pointerup', e => {
+    if (!down || down.id !== e.pointerId) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+    down = null;
+    if (moved > 8) return;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const fig = el && el.closest && el.closest('.film figure');
+    const same = fig && fig === colored;
+    uncolor();
+    if (fig && !same) { fig.classList.add('is-color'); colored = fig; }
   });
+  film.addEventListener('pointercancel', () => { down = null; });
   film.addEventListener('dragstart', e => e.preventDefault());
 }
 

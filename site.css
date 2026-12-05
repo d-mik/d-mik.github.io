@@ -488,8 +488,8 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 .hero .film figure::before,.hero .film figure::after{content:'';position:absolute;inset:0;pointer-events:none;transition:opacity .25s ease;z-index:1}
 .hero .film figure::before{background:#f1f0ea;mix-blend-mode:multiply}
 .hero .film figure::after{background:#183bfa;mix-blend-mode:lighten}
-.hero .film figure.is-color :is(img,video){filter:none}
-.hero .film figure.is-color::before,.hero .film figure.is-color::after{opacity:0}
+.hero .film figure.is-color :is(img,video),.hero .film figure:focus-within :is(img,video),.hero .film figure:focus-visible :is(img,video),.hero .film:focus-visible figure :is(img,video){filter:none}
+.hero .film figure.is-color::before,.hero .film figure.is-color::after,.hero .film figure:focus-within::before,.hero .film figure:focus-within::after,.hero .film figure:focus-visible::before,.hero .film figure:focus-visible::after,.hero .film:focus-visible figure::before,.hero .film:focus-visible figure::after{opacity:0}
 @media (hover:hover) and (pointer:fine){
 .hero .film figure:hover :is(img,video){filter:none}
 .hero .film figure:hover::before,.hero .film figure:hover::after{opacity:0}
