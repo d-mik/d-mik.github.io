@@ -71,7 +71,7 @@ if (film) {
   function paintToggle() {
     toggle.disabled = reduced.matches;
     toggle.setAttribute('aria-pressed', String(paused));
-    toggle.textContent = reduced.matches ? text('copy_reduced_motion', 'Reduced motion') : paused ? text('copy_resume_motion', 'Resume motion') : text('copy_pause_motion', 'Pause motion');
+    toggle.setAttribute('aria-label', reduced.matches ? text('copy_reduced_motion', 'Reduced motion') : paused ? text('copy_resume_motion', 'Resume motion') : text('copy_pause_motion', 'Pause motion'));
   }
   toggle.addEventListener('click', () => { paused = !paused; paintToggle(); });
   reduced.addEventListener('change', paintToggle);
@@ -106,6 +106,12 @@ if (film) {
     e.preventDefault();
     offset += e.key === 'ArrowLeft' ? -80 : 80;
     render();
+  });
+  let colored = null;
+  film.addEventListener('click', e => {
+    const fig = e.target.closest && e.target.closest('figure');
+    if (colored) colored.classList.remove('is-color');
+    if (fig && fig !== colored && e.pointerType !== 'mouse') { fig.classList.add('is-color'); colored = fig; } else colored = null;
   });
   film.addEventListener('dragstart', e => e.preventDefault());
 }
