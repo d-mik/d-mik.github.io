@@ -521,6 +521,7 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 #project-2 .project-opening{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 #project-2 .project-opening .meta,#project-2 .project-opening h2,#project-2 .project-opening>.pc-btn{grid-column:2}
 #project-2 .project-opening .cover{grid-column:1}
+#project-2 .project-opening>.pc-btn{justify-self:end}
 .pc-body{margin-top:32px}
 }
 @media(max-width:600px){
