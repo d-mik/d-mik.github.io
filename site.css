@@ -492,3 +492,32 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 .hero .film figure:hover :is(img,video){filter:none}
 .hero .film figure:hover::before,.hero .film figure:hover::after{opacity:0}
 }
+.pc-btn{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(100%,240px);min-height:64px;padding:12px 18px;margin:8px 0 24px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:800 15px/16px var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.pc-btn:hover{background:var(--ink);border-color:var(--ink)}
+.pc-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pc-btn:after{content:'＋';font-size:20px}
+.pc-btn[aria-expanded=true]:after{content:'−'}
+.pc-btn .when-open{display:none}.pc-btn[aria-expanded=true] .when-open{display:inline}.pc-btn[aria-expanded=true] .when-closed{display:none}
+.pc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.7,.2,1)}
+.pc-body[data-open=true]{grid-template-rows:1fr}
+.pc-inner{overflow:hidden;min-height:0}
+.pc-inner>.case-expand>summary{display:none}
+@media(prefers-reduced-motion:reduce){.pc-body{transition:none}}
+@media(min-width:1024px){
+.project-opening{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;align-items:stretch;padding-top:0}
+.project-opening .meta{grid-column:1;grid-row:1}
+.project-opening h2{grid-column:1;grid-row:2}
+.project-opening .cover{grid-column:2;grid-row:1/4;align-self:start}
+.project-opening>.pc-btn{grid-column:1;grid-row:3;align-self:end;margin:16px 0 0}
+#project-2 .project-opening{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+#project-2 .project-opening .meta,#project-2 .project-opening h2,#project-2 .project-opening>.pc-btn{grid-column:2}
+#project-2 .project-opening .cover{grid-column:1}
+.pc-body{margin-top:32px}
+}
+@media(max-width:600px){
+.project-opening{display:grid;grid-template-columns:100%}
+.project-opening .meta,.project-opening h2{grid-column:1}
+.project-opening .cover,.project-opening>.pc-btn{grid-column:1;grid-row:3}
+.project-opening>.pc-btn{position:relative;z-index:2;width:auto;min-width:176px;min-height:48px;margin:0 calc(16px - var(--edge)) 16px 0;justify-self:end;align-self:end;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.pc-body{margin-top:24px}
+}

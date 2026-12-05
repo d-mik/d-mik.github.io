@@ -3,6 +3,33 @@
 'use strict';
 const conserve = () => navigator.connection?.saveData || /^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType || '');
 const text = (key, fallback) => {const value = window.siteText?.(key); return value && value !== key ? value : fallback;};
+const caseOpeners = {};
+[1, 2, 3].forEach(n => {
+  const art = document.getElementById('project-' + n);
+  const det = art?.querySelector('details.case-expand'), brief = art?.querySelector('.brief'), op = art?.querySelector('.project-opening');
+  if (!det || !brief || !op) return;
+  det.open = true;
+  const body = document.createElement('div'); body.className = 'pc-body'; body.id = 'pc-body-' + n;
+  const inner = document.createElement('div'); inner.className = 'pc-inner';
+  inner.append(brief, det); body.append(inner);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'pc-btn';
+  b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', body.id);
+  b.innerHTML = '<span class="when-closed" data-i18n="copy_open_case">Open case</span><span class="when-open" data-i18n="copy_close_case">Close case</span>';
+  b.querySelectorAll('[data-i18n]').forEach(s => {s.textContent = text(s.dataset.i18n, s.textContent);});
+  op.append(b); op.after(body); inner.inert = true;
+  const set = o => {b.setAttribute('aria-expanded', o); body.dataset.open = o; inner.inert = !o;};
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+  caseOpeners[n] = set;
+});
+const openFromHash = () => {
+  const id = decodeURIComponent(location.hash.slice(1)); if (!id) return;
+  const target = document.getElementById(id), art = target?.closest('.project');
+  const set = art && caseOpeners[art.id.replace('project-', '')];
+  if (!set) return;
+  set(true); setTimeout(() => target.scrollIntoView(), 80);
+};
+addEventListener('hashchange', openFromHash);
+openFromHash();
 const film = document.querySelector('.film');
 if (film) {
   const track = film.querySelector('.film-track');
