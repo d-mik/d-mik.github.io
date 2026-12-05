@@ -472,7 +472,7 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 .project-opening .cover{aspect-ratio:16/9;width:100%;justify-self:stretch;overflow:hidden}
 .project-opening .cover img{width:100%;height:100%;object-fit:cover;object-position:center}
 @media(min-width:1051px){.project-opening{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.project-opening .cover{width:100%}}
-@media(min-width:1024px){.hero .film{--strip-h:calc(.8 * clamp(90px, min(11.25vw, 18svh), 380px) - 3.2px)}}
+@media(min-width:1024px){.hero .film{--strip-h:calc(.64 * clamp(90px, min(11.25vw, 18svh), 380px) - 2.56px)}}
 @media(max-width:600px){.project-opening .cover{width:calc(100% + 2 * var(--edge));margin-inline:calc(-1 * var(--edge))}}
 
 /* Round H: drag to rotate the hero astronaut */
@@ -481,3 +481,14 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 .has-hero-sequence .hero-art.is-dragging{cursor:grabbing}
 .hero-art img,.hero-art canvas{-webkit-user-drag:none;user-select:none}
 @media (pointer:coarse){.has-hero-sequence .hero-art{pointer-events:auto}}
+
+/* Round I: desktop duotone marquee (paper/cobalt), full colour on hover. Layers: grayscale img x paper (multiply) lifted to cobalt (lighten). */
+@media (hover:hover) and (pointer:fine) and (min-width:1024px){
+.hero .film figure{position:relative;isolation:isolate;background:#183bfa}
+.hero .film figure :is(img,video){filter:grayscale(1);transition:filter .25s ease}
+.hero .film figure::before,.hero .film figure::after{content:'';position:absolute;inset:0;pointer-events:none;transition:opacity .25s ease;z-index:1}
+.hero .film figure::before{background:#f1f0ea;mix-blend-mode:multiply}
+.hero .film figure::after{background:#183bfa;mix-blend-mode:lighten}
+.hero .film figure:hover :is(img,video){filter:none}
+.hero .film figure:hover::before,.hero .film figure:hover::after{opacity:0}
+}
