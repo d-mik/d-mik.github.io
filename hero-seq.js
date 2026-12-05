@@ -177,38 +177,58 @@
   // to the scroll-mapped frame. Vertical touch gestures stay with the browser (touch-action: pan-y).
   const drag = {active: false, offset: 0, base: 1, easing: false};
   let press;
+  // Safari: pointerdown preventDefault does not cancel the mousedown default (native image drag /
+  // selection), and a native drag fires pointercancel. So: kill native drag, listen on window
+  // (no reliance on pointer capture) and keep a mouse-event fallback.
   art.addEventListener('dragstart', (event) => event.preventDefault());
-  art.addEventListener('pointerdown', (event) => {
-    if (!sequence || (event.pointerType === 'mouse' && event.button !== 0)) return;
-    press = {id: event.pointerId, x: event.clientX, y: event.clientY, touch: event.pointerType !== 'mouse',
-      start: drag.offset, moved: false};
+  art.addEventListener('selectstart', (event) => event.preventDefault());
+  for (const el of art.querySelectorAll('img')) el.draggable = false;
+  const begin = (id, x, y, touch, via) => {
+    if (!sequence) return;
+    press = {id, x, y, touch, via, start: drag.offset, moved: false};
     drag.easing = false;
-    if (!press.touch) event.preventDefault();
-  });
-  art.addEventListener('pointermove', (event) => {
-    if (!press || event.pointerId !== press.id) return;
-    const dx = event.clientX - press.x, dy = event.clientY - press.y;
+  };
+  const track = (id, x, y, via) => {
+    if (!press || press.via !== via || id !== press.id) return;
+    const dx = x - press.x, dy = y - press.y;
     if (!press.moved) {
       if (Math.hypot(dx, dy) < 4) return;
-      if (Math.abs(dy) > Math.abs(dx)) { press = undefined; return; }
+      if (press.touch && Math.abs(dy) > Math.abs(dx)) { press = undefined; return; }
       press.moved = true;
       drag.active = true;
       activated = true;
       art.classList.add('is-dragging');
-      try { art.setPointerCapture(event.pointerId); } catch { /* ignore */ }
     }
     const perFrame = Math.max(1, hero.clientWidth * .6 / (last - 1));
     drag.offset = press.start - dx / perFrame;
     schedule();
-  });
-  const release = (event) => {
-    if (!press || event.pointerId !== press.id) return;
+  };
+  const finish = (id, via) => {
+    if (!press || press.via !== via || id !== press.id) return;
     press = undefined;
     drag.active = false;
     art.classList.remove('is-dragging');
   };
-  art.addEventListener('pointerup', release);
-  art.addEventListener('pointercancel', release);
+  art.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    begin(event.pointerId, event.clientX, event.clientY, event.pointerType !== 'mouse', 'pointer');
+    if (press && !press.touch) event.preventDefault();
+  });
+  addEventListener('pointermove', (event) => track(event.pointerId, event.clientX, event.clientY, 'pointer'));
+  addEventListener('pointerup', (event) => finish(event.pointerId, 'pointer'));
+  // A mouse pointercancel (Safari native drag) hands over to the mouse-event fallback.
+  addEventListener('pointercancel', (event) => {
+    if (press?.via === 'pointer' && press.id === event.pointerId && !press.touch) {
+      press.via = 'mouse'; press.id = 'mouse';
+    } else finish(event.pointerId, 'pointer');
+  });
+  art.addEventListener('mousedown', (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    if (!press) begin('mouse', event.clientX, event.clientY, false, 'mouse');
+  });
+  addEventListener('mousemove', (event) => track('mouse', event.clientX, event.clientY, 'mouse'));
+  addEventListener('mouseup', () => { if (press && !press.touch) finish(press.id, press.via); });
 
   let loaded = document.readyState === 'complete';
   if (!loaded) addEventListener('load', () => { loaded = true; schedule(); }, {once: true});

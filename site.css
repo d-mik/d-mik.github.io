@@ -472,7 +472,7 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 .project-opening .cover{aspect-ratio:16/9;width:100%;justify-self:stretch;overflow:hidden}
 .project-opening .cover img{width:100%;height:100%;object-fit:cover;object-position:center}
 @media(min-width:1051px){.project-opening{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.project-opening .cover{width:100%}}
-@media(min-width:1024px){.hero .film{--strip-h:calc(.64 * clamp(90px, min(11.25vw, 18svh), 380px) - 2.56px)}}
+@media(min-width:1024px){.hero .film{--strip-h:calc(.48 * clamp(90px, min(11.25vw, 18svh), 380px) - 1.92px)}}
 @media(max-width:600px){.project-opening .cover{width:calc(100% + 2 * var(--edge));margin-inline:calc(-1 * var(--edge))}}
 
 /* Round H: drag to rotate the hero astronaut */
