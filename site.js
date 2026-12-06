@@ -17,6 +17,15 @@ const caseOpeners = {};
   b.innerHTML = '<span class="when-closed" data-i18n="copy_open_case">Open case</span><span class="when-open" data-i18n="copy_close_case">Close case</span>';
   b.querySelectorAll('[data-i18n]').forEach(s => {s.textContent = text(s.dataset.i18n, s.textContent);});
   op.append(b); op.after(body); inner.inert = true;
+  /* Round N: from 601 px up the four summary blocks leave the collapsed part and sit under the
+     image + title as one row, with the button after them; ≤600 px they stay inside «Open case». */
+  const wide = matchMedia('(min-width:601px)');
+  const place = () => {
+    if (wide.matches) { op.after(brief); brief.after(b); b.after(body); }
+    else { inner.append(brief, det); op.append(b); op.after(body); }
+  };
+  wide.addEventListener('change', place);
+  place();
   const set = o => {b.setAttribute('aria-expanded', o); body.dataset.open = o; inner.inert = !o;};
   b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
   caseOpeners[n] = set;
