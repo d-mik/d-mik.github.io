@@ -532,3 +532,6 @@ html[lang=en] [data-block=de],html[lang=de] [data-block=en]{display:none}
 .project-opening>.pc-btn{position:relative;z-index:2;width:auto;min-width:176px;min-height:48px;margin:0 calc(16px - var(--edge)) 16px 0;justify-self:end;align-self:end;box-shadow:0 2px 10px rgba(0,0,0,.35)}
 .pc-body{margin-top:24px}
 }
+
+/* Round M: keep case heading from outgrowing the contained column on 2K/4K */
+@media(min-width:1921px){.project-opening h2{font-size:90px}}
